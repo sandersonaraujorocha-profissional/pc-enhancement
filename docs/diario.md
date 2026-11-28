@@ -6,3 +6,4 @@
 - Caches de C: medidos (~40 GB recuperáveis sem tocar em Downloads).
 - Pendências concluídas: 1 (SSH), 2 (identidade do Git), 8 (pendrive), 9 (GPU) e 19 (distro).
 - Repositório criado.
+- O inventário mostra 140 GB livres em C:. Pendência 6 concluída e a limpeza (18) passou a ser opcional.

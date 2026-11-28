@@ -11,6 +11,7 @@ Regras:
 8. [X] Pendrive de 8 GB separado. Concluída em 2026-11-28.
 9. [X] GPU: NVIDIA GTX 1650 + Radeon integrada (Ryzen 5 5600G). Concluída em 2026-11-28.
 19. [X] Distro: Manjaro GNOME. Concluída em 2026-11-28.
+6. [X] C: com ≥ 90 GB livres: o inventário mostra 140 GB. Concluída em 2026-11-28.
 
 ## Nível 0 – sem dependências
 15. [ ] Conferir o SMART dos 3 discos (CrystalDiskInfo ou admin).
@@ -31,14 +32,11 @@ Regras:
     - Sunshine e GNOME Remote Desktop na LAN
 
 ## Nível 1
-18. [ ] Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
+18. [ ] **(Opcional, folga extra para o Windows)** Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
 12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
 
-## Nível 2
-6. [ ] C: com ≥ 90 GB livres. Depende de 18.
-
 ## Portão para encolher C:
-As pendências **3, 5, 6, 11, 15 e 16** precisam estar concluídas.
+As pendências **3, 5, 11, 15 e 16** precisam estar concluídas (a 6 já está).
 
 ## Depois da instalação
 20. [ ] Instalar e validar os softwares essenciais. Depende de 17.
