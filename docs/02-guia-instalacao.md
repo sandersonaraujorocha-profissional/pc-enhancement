@@ -24,7 +24,7 @@ Pré-requisito: o portão da [lista de pendências](pendencias.md) liberado.
 12. [ ] Conferir que o GRUB lista o Manjaro e o Windows (`os-prober`) e que os dois iniciam.
 
 ## Pós-instalação
-13. [ ] Corrigir o relógio (decisão da pendência 10).
+13. [ ] Relógio: o Windows já está em UTC (pendência 10). No Linux, manter o padrão (`timedatectl` deve mostrar `RTC in local TZ: no`).
 14. [ ] Ajustar os subvolumes (`@log`, `@cache`, `@docker`) e as opções de montagem.
 15. [ ] Timeshift em modo Btrfs, só `@`, mais `timeshift-autosnap-manjaro`.
 16. [ ] Drivers NVIDIA via `mhwd`.
