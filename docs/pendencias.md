@@ -12,12 +12,12 @@ Regras:
 9. [X] GPU: NVIDIA GTX 1650 + Radeon integrada (Ryzen 5 5600G). Concluída em 2026-11-28.
 19. [X] Distro: Manjaro GNOME. Concluída em 2026-11-28.
 6. [X] C: com ≥ 90 GB livres: o inventário mostra 140 GB. Concluída em 2026-11-28.
+3. [X] BitLocker desligado em C: (totalmente descriptografado, sem protetores). Concluída em 2026-11-28.
+4. [X] Secure Boot já desativado. Concluída em 2026-11-28.
+5. [X] EFI: 35 MB usados, 61 MB livres, suficiente para o GRUB (kernels em `/boot` no Btrfs). Concluída em 2026-11-28.
 
 ## Nível 0 – sem dependências
 15. [ ] Conferir o SMART dos 3 discos (CrystalDiskInfo ou admin).
-3. [ ] Conferir o status do BitLocker (`manage-bde -status`, admin).
-4. [ ] Conferir o status do Secure Boot (BIOS ou `Confirm-SecureBootUEFI`, admin).
-5. [ ] Conferir o espaço livre na EFI de 100 MB.
 10. [ ] Decidir a correção do relógio no dual boot.
 11. [ ] Decidir sobre o Recovery (deixar 1 GB de folga ou não).
 7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
@@ -36,7 +36,7 @@ Regras:
 12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
 
 ## Portão para encolher C:
-As pendências **3, 5, 11, 15 e 16** precisam estar concluídas (a 6 já está).
+As pendências **11, 15 e 16** precisam estar concluídas (3, 5 e 6 já estão).
 
 ## Depois da instalação
 20. [ ] Instalar e validar os softwares essenciais. Depende de 17.

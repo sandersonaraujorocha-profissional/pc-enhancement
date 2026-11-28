@@ -12,7 +12,7 @@ Pré-requisito: o portão da [lista de pendências](pendencias.md) liberado.
 7. [ ] Gravar o pendrive do Manjaro GNOME.
 
 ## BIOS
-8. [ ] Desativar o Secure Boot.
+8. [X] Secure Boot já desativado (pendência 4).
 9. [ ] Dar boot pelo pendrive (UEFI).
 
 ## Instalação (Calamares)
