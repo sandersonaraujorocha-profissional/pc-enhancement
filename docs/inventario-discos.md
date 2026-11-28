@@ -1,6 +1,6 @@
 # Inventário de discos
 
-Gerado em 2026-11-28 18:56 no Windows por `scripts/windows/inventario-discos.ps1`.
+Gerado em 2026-11-28 19:13 no Windows por `scripts/windows/inventario-discos.ps1`.
 
 ## Disco 0: WDC WD20EZAZ-00L9GB0
 
@@ -27,10 +27,10 @@ Gerado em 2026-11-28 18:56 no Windows por `scripts/windows/inventario-discos.ps1
 ## Disco 2: KINGSTON SA400S37960G
 
 - Tipo: SSD · Estilo: GPT · Tamanho: 894,25 GB · Saúde: Healthy
-- Maior espaço não alocado: 0,00 GB
+- Maior espaço não alocado: 65,00 GB
 
 | # | Letra | Tipo | Início (GB) | Tamanho (GB) | FS | Livre (GB) |
 |---|---|---|---|---|---|---|
 | 1 |  | Reserved | 0,00 | 0,02 |  |  |
-| 2 | D: | Basic | 0,02 | 894,24 | NTFS | 142,61 |
+| 2 | D: | Basic | 0,02 | 829,24 | NTFS | 77,66 |
 

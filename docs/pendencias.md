@@ -34,7 +34,7 @@ Regras:
 ## Nível 1
 18. [ ] **(Opcional, folga extra para o Windows)** Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
 12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
-24. [ ] Limpar D: e E: (feito pelo usuário), para que as rodadas de expansão tenham espaço para liberar.
+24. [X] D: e E: limpos e já encolhidos: 100 GB não alocados no HDD e 65 GB no SSD 960, reservados para o vg-hdd e o vg-ssd. Concluída em 2026-11-28.
 
 ## Portão para encolher C:
 Só falta a pendência **16** (3, 5, 6, 11 e 15 já estão).
