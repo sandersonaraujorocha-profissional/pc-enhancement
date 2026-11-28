@@ -16,10 +16,10 @@ Regras:
 4. [X] Secure Boot já desativado. Concluída em 2026-11-28.
 5. [X] EFI: 35 MB usados, 61 MB livres, suficiente para o GRUB (kernels em `/boot` no Btrfs). Concluída em 2026-11-28.
 10. [X] Relógio: Windows em UTC (`RealTimeIsUniversal=1`) e serviço W32Time automático (NTP.br). Hora conferida depois do reinício. Concluída em 2026-11-28.
+15. [X] SMART: os 3 discos saudáveis (480 GB com 75% de vida, 960 GB com 97%, HDD sem setores pendentes ou não corrigíveis). Concluída em 2026-11-28.
 11. [X] Recovery: deixar 1 GB não alocado encostado nele, para crescer se uma atualização do Windows pedir. Concluída em 2026-11-28.
 
 ## Nível 0 – sem dependências
-15. [ ] Conferir o SMART dos 3 discos (CrystalDiskInfo ou admin).
 7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
 13. [ ] Conferir a compatibilidade dos jogos (ProtonDB e anti-cheat).
 17. [ ] Marcar no [doc 05](05-softwares.md) o que é essencial e o que é desejável.
@@ -36,7 +36,7 @@ Regras:
 12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
 
 ## Portão para encolher C:
-As pendências **15 e 16** precisam estar concluídas (3, 5, 6 e 11 já estão).
+Só falta a pendência **16** (3, 5, 6, 11 e 15 já estão).
 
 ## Depois da instalação
 20. [ ] Instalar e validar os softwares essenciais. Depende de 17.
