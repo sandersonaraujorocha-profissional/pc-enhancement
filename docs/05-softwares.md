@@ -1,0 +1,23 @@
+# 05 – Softwares (Windows → Linux)
+
+Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
+
+| Hoje | No Linux | Risco ou nuance | Prioridade |
+|---|---|---|---|
+| Google Remote Desktop | Externo: **RustDesk**. Só LAN: **Sunshine/Moonlight** e **GNOME Remote Desktop** | RustDesk no Wayland: validar o acesso sem aceitar na tela local | |
+| Sunshine | Nativo, transmitindo em 1080p | NVENC da GTX 1650 sem AV1. Captura KMS via `setcap cap_sys_admin+p` | |
+| Lossless Scaling | `lsfg-vk` (exige o LS da Steam) + FSR do gamescope | Projeto da comunidade | |
+| MSI Afterburner | MangoHud + GOverlay (atalho Shift+F12) | Só monitoramento | |
+| Docker | Docker Engine + Compose, dados no subvolume `@docker` | — | |
+| Godot | Nativo | — | |
+| OBS | Nativo, com NVENC | Precisa do driver NVIDIA proprietário | |
+| Blender | Nativo, com CUDA/OptiX | Precisa do driver NVIDIA proprietário | |
+| VSCode | `visual-studio-code-bin` (AUR, build da Microsoft) | O `code` do repo oficial não tem o marketplace da Microsoft | |
+| qBittorrent | Nativo | — | |
+| Chrome | `google-chrome` (AUR) | — | |
+| Controle Xbox sem fio | `xone` (AUR, DKMS) | Firmware do adaptador. Recompila a cada kernel. | |
+| DS4 / DualSense / genéricos | Kernel (`hid-playstation`) + InputPlumber (emula XInput) | Genéricos variam | |
+| Jogos Windows | Proton (Steam), Heroic (Epic/GOG), Lutris, Bottles | Anti-cheat | |
+| Modo jogo/desktop pelo controle | gamescope-session + Steam Input | Montagem manual | |
+| Overlay de ações | Ver [futuro-overlay](futuro-overlay.md) | — | |
+| Parsec | Descartado | Sem host Linux | — |

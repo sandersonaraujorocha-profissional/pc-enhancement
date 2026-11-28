@@ -1,0 +1,12 @@
+# Pacotes de backup gerados (saves, dumps) não vão para o repo
+backup/
+*.zip
+*.7z
+*.tar*
+
+# Lixo de SO / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+.vscode/

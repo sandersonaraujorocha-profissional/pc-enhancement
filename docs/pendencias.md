@@ -1,0 +1,54 @@
+# Pendências
+
+Regras:
+- O número de cada item é fixo.
+- A ordem segue as dependências: primeiro o que não depende de nada.
+- Item concluído vira `[X]` com a data.
+
+## Concluídas
+1. [X] Chave SSH com acesso ao GitHub. Concluída em 2026-11-28.
+2. [X] Identidade do Git: `Sanderson Rocha` / `sanderson.araujo.rocha@gmail.com`. Concluída em 2026-11-28.
+8. [X] Pendrive de 8 GB separado. Concluída em 2026-11-28.
+9. [X] GPU: NVIDIA GTX 1650 + Radeon integrada (Ryzen 5 5600G). Concluída em 2026-11-28.
+19. [X] Distro: Manjaro GNOME. Concluída em 2026-11-28.
+
+## Nível 0 – sem dependências
+15. [ ] Conferir o SMART dos 3 discos (CrystalDiskInfo ou admin).
+3. [ ] Conferir o status do BitLocker (`manage-bde -status`, admin).
+4. [ ] Conferir o status do Secure Boot (BIOS ou `Confirm-SecureBootUEFI`, admin).
+5. [ ] Conferir o espaço livre na EFI de 100 MB.
+10. [ ] Decidir a correção do relógio no dual boot.
+11. [ ] Decidir sobre o Recovery (deixar 1 GB de folga ou não).
+7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
+13. [ ] Conferir a compatibilidade dos jogos (ProtonDB e anti-cheat).
+17. [ ] Marcar no [doc 05](05-softwares.md) o que é essencial e o que é desejável.
+16. [ ] Testar no live USB:
+    - NVIDIA em 4K60 com escala de 200%
+    - rede
+    - som pelo HDMI
+    - controles (Xbox sem fio, DS4/DualSense)
+    - RustDesk externo com um prompt de admin
+    - Sunshine e GNOME Remote Desktop na LAN
+
+## Nível 1
+18. [ ] Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
+12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
+
+## Nível 2
+6. [ ] C: com ≥ 90 GB livres. Depende de 18.
+
+## Portão para encolher C:
+As pendências **3, 5, 6, 11, 15 e 16** precisam estar concluídas.
+
+## Depois da instalação
+20. [ ] Instalar e validar os softwares essenciais. Depende de 17.
+21. [ ] Configurar o modo jogo/desktop pelo controle. Depende de 20.
+22. [ ] Overlay ([futuro-overlay](futuro-overlay.md)). Depende de 21.
+23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passo 9](02-guia-instalacao.md)). Depende de 20.
+
+## Limpeza de C: (medida em 2026-11-28)
+| Nível | Item | GB |
+|---|---|---|
+| A – Claude executa | Caches de shader NVIDIA/DirectX, CrashDumps, temp | 18,8 |
+| B – Claude executa, com o Chrome fechado | Modelo de IA local do Chrome e do Chrome Beta (política HKCU `GenAILocalFoundationalModelSettings=1` + apagar `OptGuideOnDeviceModel`) | ~8 |
+| C – juntos | Docker `docker_data.vhdx` (conferir os volumes antes) e `powercfg /h off` | 13,6 |

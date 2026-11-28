@@ -1,0 +1,8 @@
+# Diário
+
+## 2026-11-28
+- Planejamento concluído: estratégia de pools (Btrfs no sistema, LVM + ext4 nos jogos), Manjaro GNOME.
+- Inventário de hardware e de discos.
+- Caches de C: medidos (~40 GB recuperáveis sem tocar em Downloads).
+- Pendências concluídas: 1 (SSH), 2 (identidade do Git), 8 (pendrive), 9 (GPU) e 19 (distro).
+- Repositório criado.

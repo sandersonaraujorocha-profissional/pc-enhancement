@@ -1,0 +1,34 @@
+# pc-enhancement
+
+Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gradual. O Linux começa com 60 GB e cresce à medida que o Windows encolhe, sem backup completo e sem mover dados.
+
+## Estado atual
+- **Fase:** 0, preparação do Windows.
+- **O que falta:** [docs/pendencias.md](docs/pendencias.md)
+- **Histórico:** [docs/diario.md](docs/diario.md)
+
+## Regras
+1. Um pool por disco físico.
+2. Qualquer operação com risco de corromper uma partição NTFS só acontece com autorização explícita do dono.
+3. Proibido overclock de qualquer hardware. Ferramentas de hardware só para monitorar.
+4. Downloads nunca é apagado.
+5. Ações destrutivas só com "ok" explícito.
+
+## Índice
+| Doc | Conteúdo |
+|---|---|
+| [01-plano-geral](docs/01-plano-geral.md) | Discos, layout e formatos |
+| [02-guia-instalacao](docs/02-guia-instalacao.md) | Checklist da instalação |
+| [03-ciclo-de-expansao](docs/03-ciclo-de-expansao.md) | Checklist de cada rodada |
+| [04-manutencao](docs/04-manutencao.md) | Rotina de manutenção |
+| [05-softwares](docs/05-softwares.md) | Equivalentes Windows → Linux |
+| [06-hardware](docs/06-hardware.md) | Hardware e impactos |
+| [futuro-overlay](docs/futuro-overlay.md) | Tarefa futura: overlay de ações |
+| [inventario-discos](docs/inventario-discos.md) | Layout atual dos discos (gerado) |
+
+## Scripts
+- `scripts/windows/inventario-discos.ps1`: gera `docs/inventario-discos.md` no Windows.
+- `scripts/linux/inventario-discos.sh`: gera o mesmo inventário no Linux.
+
+## Modo de trabalho
+Cada passo segue o ciclo **checar → explicar e confirmar → executar → conferir → registrar** (pendências, diário, commit e push).
