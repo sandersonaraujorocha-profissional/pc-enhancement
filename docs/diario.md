@@ -12,3 +12,4 @@
 - Pendência 10: Windows configurado com RTC em UTC (RealTimeIsUniversal=1).
 - Depois do reinício, a hora ficou 3 h atrasada (RTC ainda em hora local e W32Time parado). O W32Time passou a iniciar automático, com NTP.br, e a hora foi conferida.
 - Pendência 15: SMART dos 3 discos ok (CrystalDiskInfo). O HDD é SMR.
+- Criada a pendência 24: limpeza de D: e E: pelo usuário antes de continuar.
