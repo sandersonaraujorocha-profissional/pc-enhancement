@@ -15,7 +15,7 @@ Regras:
 3. [X] BitLocker desligado em C: (totalmente descriptografado, sem protetores). Concluída em 2026-11-28.
 4. [X] Secure Boot já desativado. Concluída em 2026-11-28.
 5. [X] EFI: 35 MB usados, 61 MB livres, suficiente para o GRUB (kernels em `/boot` no Btrfs). Concluída em 2026-11-28.
-10. [X] Relógio: Windows em UTC (`RealTimeIsUniversal=1`). Falta conferir a hora depois do próximo reinício. Concluída em 2026-11-28.
+10. [X] Relógio: Windows em UTC (`RealTimeIsUniversal=1`) e serviço W32Time automático (NTP.br). Hora conferida depois do reinício. Concluída em 2026-11-28.
 11. [X] Recovery: deixar 1 GB não alocado encostado nele, para crescer se uma atualização do Windows pedir. Concluída em 2026-11-28.
 
 ## Nível 0 – sem dependências

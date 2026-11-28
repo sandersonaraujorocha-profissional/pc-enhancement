@@ -10,3 +10,4 @@
 - Checagens de admin: BitLocker desligado, Secure Boot desativado, EFI com 61 MB livres. Pendências 3, 4 e 5 concluídas.
 - Pendência 11 decidida: 1 GB livre antes do Recovery.
 - Pendência 10: Windows configurado com RTC em UTC (RealTimeIsUniversal=1).
+- Depois do reinício, a hora ficou 3 h atrasada (RTC ainda em hora local e W32Time parado). O W32Time passou a iniciar automático, com NTP.br, e a hora foi conferida.
