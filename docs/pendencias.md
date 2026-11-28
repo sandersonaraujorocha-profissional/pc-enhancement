@@ -15,11 +15,11 @@ Regras:
 3. [X] BitLocker desligado em C: (totalmente descriptografado, sem protetores). Concluída em 2026-11-28.
 4. [X] Secure Boot já desativado. Concluída em 2026-11-28.
 5. [X] EFI: 35 MB usados, 61 MB livres, suficiente para o GRUB (kernels em `/boot` no Btrfs). Concluída em 2026-11-28.
+11. [X] Recovery: deixar 1 GB não alocado encostado nele, para crescer se uma atualização do Windows pedir. Concluída em 2026-11-28.
 
 ## Nível 0 – sem dependências
 15. [ ] Conferir o SMART dos 3 discos (CrystalDiskInfo ou admin).
 10. [ ] Decidir a correção do relógio no dual boot.
-11. [ ] Decidir sobre o Recovery (deixar 1 GB de folga ou não).
 7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
 13. [ ] Conferir a compatibilidade dos jogos (ProtonDB e anti-cheat).
 17. [ ] Marcar no [doc 05](05-softwares.md) o que é essencial e o que é desejável.
@@ -36,7 +36,7 @@ Regras:
 12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
 
 ## Portão para encolher C:
-As pendências **11, 15 e 16** precisam estar concluídas (3, 5 e 6 já estão).
+As pendências **15 e 16** precisam estar concluídas (3, 5, 6 e 11 já estão).
 
 ## Depois da instalação
 20. [ ] Instalar e validar os softwares essenciais. Depende de 17.

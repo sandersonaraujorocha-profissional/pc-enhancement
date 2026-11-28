@@ -10,7 +10,7 @@
 ## Sistema: Btrfs no SSD 480 GB
 - Layout alvo:
   ```
-  [EFI][MSR][ C: encolhendo ][Linux-N]…[Linux-2][Linux-1 60G][Recovery]
+  [EFI][MSR][ C: encolhendo ][Linux-N]…[Linux-2][Linux-1 60G][1G livre][Recovery]
                              └──────────── pool Btrfs ──────────────┘
   ```
 - Subvolumes: `@` (snapshots do Timeshift), `@home`, `@log`, `@cache`, `@docker` (`/var/lib/docker`). Só o `@` entra nos snapshots.

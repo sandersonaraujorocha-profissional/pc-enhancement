@@ -17,7 +17,8 @@ Pré-requisito: o portão da [lista de pendências](pendencias.md) liberado.
 
 ## Instalação (Calamares)
 10. [ ] Manual partitioning:
-    - espaço não alocado do SSD 480 GB → Btrfs, ~60 GB, `/`
+    - espaço não alocado do SSD 480 GB → Btrfs, **60 GB no início do espaço livre**, `/`
+    - deixar **1 GB não alocado** no fim, encostado no Recovery (pendência 11)
     - EFI existente (100 MB) → `/boot/efi`, **sem formatar**
 11. [ ] Instalar e reiniciar.
 12. [ ] Conferir que o GRUB lista o Manjaro e o Windows (`os-prober`) e que os dois iniciam.
