@@ -13,3 +13,4 @@
 - Depois do reinício, a hora ficou 3 h atrasada (RTC ainda em hora local e W32Time parado). O W32Time passou a iniciar automático, com NTP.br, e a hora foi conferida.
 - Pendência 15: SMART dos 3 discos ok (CrystalDiskInfo). O HDD é SMR.
 - Criada a pendência 24: limpeza de D: e E: pelo usuário antes de continuar.
+- D: e E: verificados (chkdsk/Repair-Volume sem erros). E: encolhido em 37 GB: o HDD tem 100 GB contíguos não alocados para o futuro vg-hdd. E: fica com 1.763 GB, 172 GB livres.
