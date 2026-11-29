@@ -3,7 +3,7 @@
 Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gradual. O Linux começa com 60 GB e cresce à medida que o Windows encolhe, sem backup completo e sem mover dados.
 
 ## Estado atual
-- **Fase:** 0, preparação do Windows.
+- **Fase:** 1, instalação. O Windows está pronto (C: encolhido em 55 GB, 65 GB livres no SSD 960 e 100 GB no HDD). Próximo: instalar seguindo o [guia, passos 9–20](docs/02-guia-instalacao.md) e depois o pós-instalação (passo 21 em diante).
 - **O que falta:** [docs/pendencias.md](docs/pendencias.md)
 - **Histórico:** [docs/diario.md](docs/diario.md)
 
