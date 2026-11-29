@@ -18,3 +18,6 @@
 - Diagnóstico da instabilidade do Bluetooth e do 2,4 GHz registrado. Pendência 25 criada (opcional, pós-instalação). O Bluetooth precisa funcionar de qualquer forma.
 - Pendrive do live gravado: ISO Manjaro GNOME 26.1.0 conferida pelo SHA256 do site, gravada com o Rufus em modo DD, partição MISO_EFI com bootx64.efi presente.
 - Controles despareados. Decisão: parear de novo em cada sistema (o bt-dualboot fica opcional). Pausa: retomar pela pendência 16 (boot no live USB).
+
+## 2026-11-29
+- Teste no live USB concluído: tudo funcionou (controles validados pelo Gamepad Tester). Pendência 16 concluída e portão para encolher C: liberado. Testes de acesso remoto movidos para a pendência 20.

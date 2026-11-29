@@ -18,29 +18,23 @@ Regras:
 10. [X] Relógio: Windows em UTC (`RealTimeIsUniversal=1`) e serviço W32Time automático (NTP.br). Hora conferida depois do reinício. Concluída em 2026-11-28.
 15. [X] SMART: os 3 discos saudáveis (480 GB com 75% de vida, 960 GB com 97%, HDD sem setores pendentes ou não corrigíveis). Concluída em 2026-11-28.
 11. [X] Recovery: deixar 1 GB não alocado encostado nele, para crescer se uma atualização do Windows pedir. Concluída em 2026-11-28.
+24. [X] D: e E: limpos e já encolhidos: 100 GB não alocados no HDD e 65 GB no SSD 960, reservados para o vg-hdd e o vg-ssd. Concluída em 2026-11-28.
+16. [X] Live USB: vídeo NVIDIA 4K com escala, rede, som HDMI, Bluetooth (dongle + pareamento), controles Xbox (cabo) e DS4/DualSense (BT) validados no Gamepad Tester. Concluída em 2026-11-29.
 
 ## Nível 0 – sem dependências
 7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
 13. [ ] Conferir a compatibilidade dos jogos (ProtonDB e anti-cheat).
 17. [ ] Marcar no [doc 05](05-softwares.md) o que é essencial e o que é desejável.
-16. [ ] Testar no live USB:
-    - NVIDIA em 4K60 com escala de 200%
-    - rede
-    - som pelo HDMI
-    - controles (Xbox sem fio, DS4/DualSense)
-    - RustDesk externo com um prompt de admin
-    - Sunshine e GNOME Remote Desktop na LAN
 
 ## Nível 1
 18. [ ] **(Opcional, folga extra para o Windows)** Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
 12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
-24. [X] D: e E: limpos e já encolhidos: 100 GB não alocados no HDD e 65 GB no SSD 960, reservados para o vg-hdd e o vg-ssd. Concluída em 2026-11-28.
 
 ## Portão para encolher C:
-Só falta a pendência **16** (3, 5, 6, 11 e 15 já estão).
+**Liberado em 2026-11-29**: 3, 5, 6, 11, 15 e 16 concluídas.
 
 ## Depois da instalação
-20. [ ] Instalar e validar os softwares essenciais. Depende de 17.
+20. [ ] Instalar e validar os softwares essenciais, incluindo o acesso remoto: RustDesk externo com prompt de admin, Sunshine e GNOME Remote Desktop na LAN. Depende de 17.
 21. [ ] Configurar o modo jogo/desktop pelo controle. Depende de 20.
 22. [ ] Overlay ([futuro-overlay](futuro-overlay.md)). Depende de 21.
 23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passo 9](02-guia-instalacao.md)). Depende de 20.
