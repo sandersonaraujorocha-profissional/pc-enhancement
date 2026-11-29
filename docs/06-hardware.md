@@ -14,6 +14,19 @@
 | Teclado/mouse | Receptor Logitech (USB `046D:C534`) | Nativo. `solaar` opcional. |
 | Discos | Ver [01-plano-geral](01-plano-geral.md) | SMART em 2026-11-28: ver a tabela abaixo |
 
+## Instabilidade 2,4 GHz
+- **Sintoma:** controles com atraso e comandos perdidos a 3–5 m. Piora com 2 ou mais dispositivos no Bluetooth (2 controles, ou controle + caixa de som). Também afeta os receptores 2,4 GHz (teclado e controles).
+- **Situação:**
+  - O dongle Bluetooth (RTL8761B) e o receptor Logitech estão a ~5 cm um do outro, numa porta frontal/superior exposta, no controlador USB 3.10 do chipset (portas 10 e 11).
+  - O modem Wi-Fi fica ao lado do PC.
+  - A suspensão seletiva USB está desligada na tomada.
+- **Suspeitas:**
+  1. Wi-Fi 2,4 GHz do modem.
+  2. Ocupação do rádio do dongle (áudio + controles) agravada por reenvios.
+  3. Dongles próximos entre si.
+  4. Ruído do USB 3.
+- **Plano:** pendência 25 (opcional, pós-instalação).
+
 ## SMART (2026-11-28, CrystalDiskInfo)
 | Disco | Saúde | Horas | Gravado | Nota |
 |---|---|---|---|---|

@@ -44,6 +44,18 @@ Só falta a pendência **16** (3, 5, 6, 11 e 15 já estão).
 21. [ ] Configurar o modo jogo/desktop pelo controle. Depende de 20.
 22. [ ] Overlay ([futuro-overlay](futuro-overlay.md)). Depende de 21.
 23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passo 9](02-guia-instalacao.md)). Depende de 20.
+25. [ ] **(Opcional)** Melhorar a estabilidade do Bluetooth e dos receptores 2,4 GHz. Depende da instalação. Detalhes em [06-hardware](06-hardware.md#instabilidade-24-ghz).
+    - **Requisito:** o Bluetooth precisa funcionar, mesmo que não no melhor estado. O funcionamento básico é validado na pendência 16.
+    - **Testes, à mesma distância de 3 a 5 m:**
+      1. Wi-Fi 2,4 GHz do modem desligado por alguns minutos.
+      2. Dois controles com e sem a caixa de som tocando.
+      3. Dongles afastados um do outro (extensor USB 2.0).
+    - **Correções, em ordem:**
+      1. Áudio fora do Bluetooth enquanto joga (P2 ou HDMI da TV).
+      2. Afastar o modem do PC 1 a 2 m. No 2,4 GHz, canal 1 ou 11 e largura de 20 MHz; aparelhos no 5 GHz quando possível.
+      3. Extensor USB 2.0 para afastar os dongles entre si e do PC.
+      4. Placa PCIe Intel AX210/AX200 com antenas externas.
+      5. Só no Linux: um segundo adaptador para separar controles e áudio.
 
 ## Limpeza de C: (medida em 2026-11-28)
 | Nível | Item | GB |
