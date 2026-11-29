@@ -8,7 +8,7 @@ Pré-requisito: o portão da [lista de pendências](pendencias.md) liberado.
 3. [X] Liberar o fim do C:: pagefile movido temporariamente para o D:, ponto de restauração apagado (a Restauração continua ligada) e diário USN recriado.
 4. [X] Limite final: `$Mft` (o Windows não a move). Máximo de 55 GB.
 5. [X] C: encolhido no máximo (`Resize-Partition` até `SizeMin`): **55 GB não alocados** entre o C: e o Recovery.
-6. [ ] Criar um ponto de restauração novo e devolver o pagefile ao C: (gerenciado pelo Windows). Reiniciar.
+6. [X] Ponto de restauração "Antes do dual boot Manjaro" criado e pagefile devolvido ao C: (gerenciado pelo Windows).
 7. [ ] Gravar o pendrive do Manjaro GNOME.
 
 ## BIOS

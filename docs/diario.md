@@ -22,3 +22,4 @@
 ## 2026-11-29
 - Teste no live USB concluído: tudo funcionou (controles validados pelo Gamepad Tester). Pendência 16 concluída e portão para encolher C: liberado. Testes de acesso remoto movidos para a pendência 20.
 - C: encolhido em 55 GB, o máximo permitido pela $Mft. Antes: hibernação desligada, pagefile movido temporariamente para o D:, ponto de restauração de 28/11 apagado e diário USN recriado. Decisão: Linux com 50 GB, ~5 GB não alocados antes do Recovery. Faltam o ponto de restauração novo e o pagefile de volta ao C:.
+- Ponto de restauração 'Antes do dual boot Manjaro' criado. Pagefile de volta ao gerenciamento automático (C:). Windows pronto para a instalação.
