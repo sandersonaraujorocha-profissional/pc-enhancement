@@ -58,6 +58,10 @@ O repositório é privado. O clone pelo HTTPS pede login no GitHub (usuário + t
 | 4 | Som HDMI | Configurações → Som → saída da TV → testar | |
 | 5 | Controle Xbox (cabo USB) | `cat /proc/bus/input/devices \| grep -i xbox` | |
 | 6 | DS4/DualSense (USB, se tiver) | `cat /proc/bus/input/devices \| grep -i sony` | |
+| 7 | Dongle Bluetooth: detecção | Conectar o dongle. `lsusb` (anotar a linha do dongle) e `bluetoothctl show` (deve listar um "Controller") | |
+| 8 | Bluetooth: parear | Configurações → Bluetooth → parear um dispositivo (fone, celular ou DS4/DualSense por BT) | |
+
+Se o Bluetooth aparecer desligado ou sem controller: rodar `sudo systemctl start bluetooth` e testar de novo. Se mesmo assim não funcionar, anotar a saída de `lsusb` e de `sudo dmesg | grep -i blue`.
 
 Ficam para depois da instalação: controle Xbox sem fio (`xone`), RustDesk e Sunshine.
 
