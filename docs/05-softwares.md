@@ -16,7 +16,7 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 | qBittorrent | Nativo | — | |
 | Chrome | `google-chrome` (AUR) | — | |
 | Controle Xbox (cabo) | Kernel (`xpad`) | — | |
-| DS4 / DualSense (Bluetooth) / genéricos | Kernel (`hid-playstation`/`hid-sony`) + InputPlumber (emula XInput). Pareamento dual boot via `bt-dualboot`. | Genéricos variam | |
+| DS4 / DualSense (Bluetooth) / genéricos | Kernel (`hid-playstation`/`hid-sony`) + InputPlumber (emula XInput). Pareamento: parear de novo em cada sistema. | Genéricos variam | |
 | Jogos Windows | Proton (Steam), Heroic (Epic/GOG), Lutris, Bottles | Anti-cheat | |
 | Modo jogo/desktop pelo controle | gamescope-session + Steam Input | Montagem manual | |
 | Overlay de ações | Ver [futuro-overlay](futuro-overlay.md) | — | |

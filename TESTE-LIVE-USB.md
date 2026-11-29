@@ -61,7 +61,7 @@ O repositório é privado. O clone pelo HTTPS pede login no GitHub (usuário + t
 | 7 | Dongle Bluetooth: detecção | `lsusb` deve mostrar `2b89:8761` (Realtek RTL8761B), e `bluetoothctl show` deve listar um "Controller" | |
 | 8 | Controles respondendo | `sudo pacman -Sy --noconfirm evtest && sudo evtest`, escolher cada controle e apertar botões (Ctrl+C para sair) | |
 
-⚠️ **Parear no live desfaz o pareamento no Windows** (cada sistema gera a sua chave). Depois do teste, pareie de novo no Windows. Na instalação definitiva, as chaves serão copiadas com o `bt-dualboot`.
+Os controles já foram despareados. Parear de novo em cada sistema é aceito.
 
 Se o Bluetooth aparecer desligado ou sem controller: rodar `sudo systemctl start bluetooth` e testar de novo. Se mesmo assim não funcionar, anotar a saída de `lsusb` e de `sudo dmesg | grep -i blue`.
 

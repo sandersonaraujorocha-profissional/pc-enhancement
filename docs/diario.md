@@ -17,3 +17,4 @@
 - D: liberado: diário USN recriado e D: encolhido em 65 GB (o limite era 68,6 GB por causa da $Mft). O SSD 960 tem 65 GB não alocados para o futuro vg-ssd. O restante entra numa rodada futura.
 - Diagnóstico da instabilidade do Bluetooth e do 2,4 GHz registrado. Pendência 25 criada (opcional, pós-instalação). O Bluetooth precisa funcionar de qualquer forma.
 - Pendrive do live gravado: ISO Manjaro GNOME 26.1.0 conferida pelo SHA256 do site, gravada com o Rufus em modo DD, partição MISO_EFI com bootx64.efi presente.
+- Controles despareados. Decisão: parear de novo em cada sistema (o bt-dualboot fica opcional). Pausa: retomar pela pendência 16 (boot no live USB).

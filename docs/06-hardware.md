@@ -9,7 +9,7 @@
 | Rede | Realtek PCIe GbE (cabo) | Driver do kernel |
 | Áudio | AMD HDA + NVIDIA HDA (HDMI) | — |
 | Tela | TV LG 2022, HDMI, **3840×2160 @ 60 Hz** (máximo) | Escala de 150% ou 200%. Jogos em 1080p escalados. Sem 120 Hz nem VRR. HDR a validar. |
-| Bluetooth | Dongle Realtek BT 5.0 (USB `2B89:8761`, RTL8761B) | `btusb` + firmware `rtl8761bu` (`linux-firmware`). Dual boot: copiar as chaves de pareamento com `bt-dualboot`. |
+| Bluetooth | Dongle Realtek BT 5.0 (USB `2B89:8761`, RTL8761B) | `btusb` + firmware `rtl8761bu` (`linux-firmware`). Dual boot: parear de novo em cada sistema (decisão do usuário). `bt-dualboot` é opcional. |
 | Controles | Xbox por cabo USB. DS4 e DualSense por Bluetooth. | Todos com drivers do kernel (`xpad`, `hid-playstation`/`hid-sony`). Sem `xone`/`xpadneo`. |
 | Teclado/mouse | Receptor Logitech (USB `046D:C534`) | Nativo. `solaar` opcional. |
 | Discos | Ver [01-plano-geral](01-plano-geral.md) | SMART em 2026-11-28: ver a tabela abaixo |
