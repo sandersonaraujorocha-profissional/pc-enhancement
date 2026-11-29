@@ -16,3 +16,4 @@
 - D: e E: verificados (chkdsk/Repair-Volume sem erros). E: encolhido em 37 GB: o HDD tem 100 GB contíguos não alocados para o futuro vg-hdd. E: fica com 1.763 GB, 172 GB livres.
 - D: liberado: diário USN recriado e D: encolhido em 65 GB (o limite era 68,6 GB por causa da $Mft). O SSD 960 tem 65 GB não alocados para o futuro vg-ssd. O restante entra numa rodada futura.
 - Diagnóstico da instabilidade do Bluetooth e do 2,4 GHz registrado. Pendência 25 criada (opcional, pós-instalação). O Bluetooth precisa funcionar de qualquer forma.
+- Pendrive do live gravado: ISO Manjaro GNOME 26.1.0 conferida pelo SHA256 do site, gravada com o Rufus em modo DD, partição MISO_EFI com bootx64.efi presente.
