@@ -37,7 +37,7 @@ Regras:
 20. [ ] Instalar e validar os softwares essenciais, incluindo o acesso remoto: RustDesk externo com prompt de admin, Sunshine e GNOME Remote Desktop na LAN. Depende de 17.
 21. [ ] Configurar o modo jogo/desktop pelo controle. Depende de 20.
 22. [ ] Overlay ([futuro-overlay](futuro-overlay.md)). Depende de 21.
-23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passo 9](02-guia-instalacao.md)). Depende de 20.
+23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passos 29–31](02-guia-instalacao.md)). Depende de 20.
 25. [ ] **(Opcional)** Melhorar a estabilidade do Bluetooth e dos receptores 2,4 GHz. Depende da instalação. Detalhes em [06-hardware](06-hardware.md#instabilidade-24-ghz).
     - **Requisito:** o Bluetooth precisa funcionar, mesmo que não no melhor estado. O funcionamento básico é validado na pendência 16.
     - **Testes, à mesma distância de 3 a 5 m:**

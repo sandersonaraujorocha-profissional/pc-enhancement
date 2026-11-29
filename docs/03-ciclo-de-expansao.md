@@ -18,6 +18,6 @@ Repetir quantas vezes quiser.
      sudo lvextend -r -l +100%FREE /dev/vg-<disco>/jogos
      df -h
      ```
-     Na primeira vez em D:, criar o `vg-ssd` como no [guia, passo 17](02-guia-instalacao.md).
+     Na primeira vez em D:, criar o `vg-ssd` como no [guia, passo 25](02-guia-instalacao.md).
 5. [ ] Conferir que o Windows continua iniciando.
 6. [ ] Rodar o inventário (`scripts/linux/inventario-discos.sh`), registrar no [diário](diario.md), commit e push.
