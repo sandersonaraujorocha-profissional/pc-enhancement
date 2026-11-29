@@ -56,16 +56,16 @@ O repositório é privado. O clone pelo HTTPS pede login no GitHub (usuário + t
 | 2 | Driver NVIDIA | `nvidia-smi` deve mostrar a GTX 1650 | |
 | 3 | Rede | Abrir um site no Firefox | |
 | 4 | Som HDMI | Configurações → Som → saída da TV → testar | |
-| 5 | Controle Xbox (cabo USB) | `cat /proc/bus/input/devices \| grep -i xbox` | |
-| 6 | DS4/DualSense (USB, se tiver) | `cat /proc/bus/input/devices \| grep -i sony` | |
+| 5 | Controle Xbox (cabo USB) | Conectar o cabo. `cat /proc/bus/input/devices \| grep -i xbox` deve listar o controle | |
+| 6 | DS4 e DualSense (Bluetooth) | Configurações → Bluetooth → parear cada um (PS + Share/Create até piscar). Depois, `cat /proc/bus/input/devices \| grep -i -A1 "wireless controller\|dualsense"` deve listar os dois | |
 | 7 | Dongle Bluetooth: detecção | `lsusb` deve mostrar `2b89:8761` (Realtek RTL8761B), e `bluetoothctl show` deve listar um "Controller" | |
-| 8 | Bluetooth: parear | Configurações → Bluetooth → parear um dispositivo (fone, celular ou DS4/DualSense por BT) | |
+| 8 | Controles respondendo | `sudo pacman -Sy --noconfirm evtest && sudo evtest`, escolher cada controle e apertar botões (Ctrl+C para sair) | |
 
 ⚠️ **Parear no live desfaz o pareamento no Windows** (cada sistema gera a sua chave). Depois do teste, pareie de novo no Windows. Na instalação definitiva, as chaves serão copiadas com o `bt-dualboot`.
 
 Se o Bluetooth aparecer desligado ou sem controller: rodar `sudo systemctl start bluetooth` e testar de novo. Se mesmo assim não funcionar, anotar a saída de `lsusb` e de `sudo dmesg | grep -i blue`.
 
-Ficam para depois da instalação: controle Xbox sem fio (`xone`), RustDesk e Sunshine.
+Ficam para depois da instalação: RustDesk e Sunshine.
 
 ## 7. Voltar
 Desligue, tire o pendrive e ligue no Windows. Leve o resultado de cada teste.

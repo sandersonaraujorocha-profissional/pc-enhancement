@@ -15,8 +15,8 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 | VSCode | `visual-studio-code-bin` (AUR, build da Microsoft) | O `code` do repo oficial não tem o marketplace da Microsoft | |
 | qBittorrent | Nativo | — | |
 | Chrome | `google-chrome` (AUR) | — | |
-| Controle Xbox sem fio | `xone` (AUR, DKMS) | Firmware do adaptador. Recompila a cada kernel. | |
-| DS4 / DualSense / genéricos | Kernel (`hid-playstation`) + InputPlumber (emula XInput) | Genéricos variam | |
+| Controle Xbox (cabo) | Kernel (`xpad`) | — | |
+| DS4 / DualSense (Bluetooth) / genéricos | Kernel (`hid-playstation`/`hid-sony`) + InputPlumber (emula XInput). Pareamento dual boot via `bt-dualboot`. | Genéricos variam | |
 | Jogos Windows | Proton (Steam), Heroic (Epic/GOG), Lutris, Bottles | Anti-cheat | |
 | Modo jogo/desktop pelo controle | gamescope-session + Steam Input | Montagem manual | |
 | Overlay de ações | Ver [futuro-overlay](futuro-overlay.md) | — | |
