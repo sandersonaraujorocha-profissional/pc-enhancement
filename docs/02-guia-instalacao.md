@@ -4,11 +4,11 @@ Pré-requisito: o portão da [lista de pendências](pendencias.md) liberado.
 
 ## Windows
 1. [ ] C: com ≥ 90 GB livres.
-2. [ ] `powercfg /h off` (admin). Desliga a hibernação e a Inicialização Rápida.
-3. [ ] Desativar o pagefile em C: e a Restauração do Sistema (temporariamente).
-4. [ ] `chkdsk C: /f` (admin) e reiniciar.
-5. [ ] Gerenciamento de Disco → C: → Diminuir volume em **61 440 MB**. Deixar o espaço não alocado.
-6. [ ] Reativar o pagefile.
+2. [X] `powercfg /h off` (admin). Desliga a hibernação e a Inicialização Rápida.
+3. [X] Liberar o fim do C:: pagefile movido temporariamente para o D:, ponto de restauração apagado (a Restauração continua ligada) e diário USN recriado.
+4. [X] Limite final: `$Mft` (o Windows não a move). Máximo de 55 GB.
+5. [X] C: encolhido no máximo (`Resize-Partition` até `SizeMin`): **55 GB não alocados** entre o C: e o Recovery.
+6. [ ] Criar um ponto de restauração novo e devolver o pagefile ao C: (gerenciado pelo Windows). Reiniciar.
 7. [ ] Gravar o pendrive do Manjaro GNOME.
 
 ## BIOS
@@ -17,8 +17,8 @@ Pré-requisito: o portão da [lista de pendências](pendencias.md) liberado.
 
 ## Instalação (Calamares)
 10. [ ] Manual partitioning:
-    - espaço não alocado do SSD 480 GB → Btrfs, **60 GB no início do espaço livre**, `/`
-    - deixar **1 GB não alocado** no fim, encostado no Recovery (pendência 11)
+    - espaço não alocado do SSD 480 GB → Btrfs, **50 GB no início do espaço livre**, `/`
+    - deixar o restante (~5 GB) **não alocado**, encostado no Recovery (pendência 11)
     - EFI existente (100 MB) → `/boot/efi`, **sem formatar**
 11. [ ] Instalar e reiniciar.
 12. [ ] Conferir que o GRUB lista o Manjaro e o Windows (`os-prober`) e que os dois iniciam.
