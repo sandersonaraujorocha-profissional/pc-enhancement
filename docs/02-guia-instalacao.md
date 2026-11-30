@@ -29,7 +29,8 @@ No live, abra **"Install Manjaro Linux"** na tela de boas-vindas.
     - Sistema de arquivos: **btrfs**
     - Ponto de montagem: **/**
     - Sem criptografia
-13. [ ] Selecionar a partição **FAT32 de 100 MiB** (EFI, primeira do disco) → **Editar**:
+13. [X] ⚠️ O instalador recusa a EFI de 100 MiB (exige ~300 MiB). Solução usada: criar uma **EFI nova de 1 GiB** (FAT32, flag `boot`/`esp`, `/boot/efi`) no início do espaço livre, antes da btrfs. A EFI do Windows não foi tocada.
+    ~~Selecionar a partição FAT32 de 100 MiB → Editar:~~
     - Conteúdo: **Manter** (não formatar)
     - Ponto de montagem: **/boot/efi**
 14. [ ] Conferir a tabela. Deve haver só **duas** alterações: a nova btrfs de 50 GiB em `/` e a EFI montada em `/boot/efi`. Os ~5 GiB restantes continuam como espaço livre. Nada nos outros dois discos.

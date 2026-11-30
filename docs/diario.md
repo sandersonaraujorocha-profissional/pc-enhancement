@@ -24,3 +24,7 @@
 - C: encolhido em 55 GB, o máximo permitido pela $Mft. Antes: hibernação desligada, pagefile movido temporariamente para o D:, ponto de restauração de 28/11 apagado e diário USN recriado. Decisão: Linux com 50 GB, ~5 GB não alocados antes do Recovery. Faltam o ponto de restauração novo e o pagefile de volta ao C:.
 - Ponto de restauração 'Antes do dual boot Manjaro' criado. Pagefile de volta ao gerenciamento automático (C:). Windows pronto para a instalação.
 - Preparação do Windows concluída e conferida depois do reinício. Próxima sessão: instalação do Manjaro e retomada pelo Linux.
+
+## 2026-11-30
+- Manjaro instalado: EFI nova de 1 GB (o instalador recusou a de 100 MB) + btrfs de 50 GB, ~4 GB livres antes do Recovery.
+- Problema: o GRUB está em `\EFI\Manjaro\grubx64.efi`, mas a placa-mãe não tem a entrada 'Manjaro' na NVRAM e entra direto no Windows. A BIOS não oferece 'Add Boot Option'. Reparo via live + chroot (`REPARO-GRUB.md`).
