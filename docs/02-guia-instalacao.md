@@ -13,37 +13,49 @@ Pré-requisito: o portão da [lista de pendências](pendencias.md) liberado.
 
 ## BIOS
 8. [X] Secure Boot já desativado (pendência 4).
-9. [ ] Dar boot pelo pendrive (UEFI).
+9. [X] Dar boot pelo pendrive (UEFI).
 
 ## Instalação (Calamares)
+> **Feito em 2026-12-01, com desvios** (detalhes no [diário](diario.md)):
+> - Além da btrfs, foi criado um **`/boot` ext4 de 1 GiB** depois dela: com `/boot` no btrfs o GRUB dava "premature end of file" no `vmlinuz`. Sobraram ~3 GiB livres antes do Recovery.
+> - O instalador falhou na etapa do carregador de boot (erro 1). Causa provável: o firmware não expõe as variáveis EFI ao Linux (ver pendência 26), então o `efibootmgr` falha. Concluído por chroot: `grub-install --no-nvram`, `mkinitcpio -P`, `update-grub`.
+> - Por ter parado no carregador de boot, as etapas seguintes não rodaram: o **LibreOffice** marcado no passo 16 não foi instalado.
+> - A entrada "Manjaro" da placa foi criada e depois reapontada pelo Windows (`bcdedit`), não pela BIOS.
+
 No live, abra **"Install Manjaro Linux"** na tela de boas-vindas.
 
-10. [ ] Telas iniciais:
+10. [X] Telas iniciais:
     - Idioma: Português (Brasil)
     - Local: America/Sao_Paulo
     - Teclado: Portuguese (Brazil), ABNT2
-11. [ ] Partições → **Particionamento manual** → Dispositivo de armazenamento: **KINGSTON SA400S37480G (~447 GiB)**.
+11. [X] Partições → **Particionamento manual** → Dispositivo de armazenamento: **KINGSTON SA400S37480G (~447 GiB)**.
     ⚠️ **Nunca** clicar em "Nova tabela de partições". Não mexer em nenhuma partição existente, exceto a EFI no passo 13.
-12. [ ] Selecionar o **Espaço livre (~55 GiB)** entre o NTFS de ~391 GiB e o Recovery de ~1 GiB → **Criar**:
+12. [X] Selecionar o **Espaço livre (~55 GiB)** entre o NTFS de ~391 GiB e o Recovery de ~1 GiB → **Criar**:
     - Tamanho: **51200 MiB** (50 GiB)
     - Sistema de arquivos: **btrfs**
     - Ponto de montagem: **/**
     - Sem criptografia
 13. [X] ⚠️ O instalador recusa a EFI de 100 MiB (exige ~300 MiB). Solução usada: criar uma **EFI nova de 1 GiB** (FAT32, flag `boot`/`esp`, `/boot/efi`) no início do espaço livre, antes da btrfs. A EFI do Windows não foi tocada.
-14. [ ] Conferir a tabela. Deve haver só **duas** alterações: a nova btrfs de 50 GiB em `/` e a EFI montada em `/boot/efi`. Os ~5 GiB restantes continuam como espaço livre. Nada nos outros dois discos.
+14. [X] Conferir a tabela. Deve haver só **duas** alterações: a nova btrfs de 50 GiB em `/` e a EFI montada em `/boot/efi`. Os ~5 GiB restantes continuam como espaço livre. Nada nos outros dois discos.
     - Se aparecer um aviso sobre swap, ignorar (usaremos zram).
-15. [ ] Usuário: nome, nome do computador, senha. Marcar "usar a mesma senha para a conta de administrador".
-16. [ ] Office: **Sem suíte de escritório**.
-17. [ ] Resumo: conferir de novo que só aparecem as duas operações do passo 14 → **Instalar**.
-18. [ ] Ao terminar: reiniciar e **tirar o pendrive** quando a tela apagar.
-19. [ ] Se o PC entrar direto no Windows: na BIOS, colocar **manjaro** acima de "Windows Boot Manager" na ordem de boot.
-20. [ ] Conferir que o GRUB lista o Manjaro e o Windows e que os dois iniciam. Se o Windows não aparecer, corrigimos no pós-instalação (`os-prober`).
+15. [X] Usuário: nome, nome do computador, senha. Marcar "usar a mesma senha para a conta de administrador".
+16. [X] Office: o plano era **sem suíte de escritório**; na prática foi marcado o LibreOffice, que não chegou a ser instalado (ver o quadro acima).
+17. [X] Resumo: conferir de novo que só aparecem as duas operações do passo 14 → **Instalar**.
+18. [X] Ao terminar: reiniciar e **tirar o pendrive** quando a tela apagar.
+19. [X] Se o PC entrar direto no Windows: na BIOS, colocar **manjaro** acima de "Windows Boot Manager" na ordem de boot.
+20. [X] Conferir que o GRUB lista o Manjaro e o Windows e que os dois iniciam. Se o Windows não aparecer, corrigimos no pós-instalação (`os-prober`).
 
 ## Pós-instalação
-21. [ ] Relógio: o Windows já está em UTC (pendência 10). No Linux, manter o padrão (`timedatectl` deve mostrar `RTC in local TZ: no`).
-22. [ ] Ajustar os subvolumes (`@log`, `@cache`, `@docker`) e as opções de montagem.
-23. [ ] Timeshift em modo Btrfs, só `@`, mais `timeshift-autosnap-manjaro`.
-24. [ ] Drivers NVIDIA via `mhwd`.
+21. [X] Relógio: o Windows já está em UTC (pendência 10). No Linux, manter o padrão (`timedatectl` deve mostrar `RTC in local TZ: no`). Conferido em 2026-12-01.
+22. [ ] Ajustar os subvolumes, a montagem e o swap. O instalador já criou `@`, `@home`, `@cache` e `@log`, com `compress=zstd:1`. Falta:
+    - criar o `@docker` e montá-lo em `/var/lib/docker`;
+    - acrescentar `noatime` às linhas btrfs do fstab;
+    - zram (`zram-generator`): hoje não há swap nenhum.
+23. [ ] Timeshift em modo Btrfs, só `@`. O `timeshift-autosnap-manjaro` e o `grub-btrfs` já vêm instalados; o Timeshift ainda não foi configurado.
+    - **Efeito do `/boot` separado:** o `/boot` (ext4) não entra nos snapshots, mas os módulos do kernel (`/usr/lib/modules`) estão no `@`. Restaurar um snapshot anterior a uma troca de kernel deixa o kernel do `/boot` sem os módulos correspondentes, e o sistema pode não iniciar com vídeo, rede etc. O mesmo vale para iniciar um snapshot pelo menu do `grub-btrfs`.
+    - **Mitigação:** um hook do pacman que copia o `/boot` para dentro do `@` (ex.: `/.bootbackup`) antes de cada atualização. Assim o snapshot leva junto a cópia do `/boot` daquele momento.
+    - **Depois de restaurar um snapshot:** copiar `/.bootbackup` de volta para o `/boot` (ou reinstalar o pacote do kernel) e rodar `update-grub`.
+24. [X] Drivers NVIDIA via `mhwd`: `video-nvidia` instalado pelo instalador (driver aberto 620, `linux73-nvidia-open`), em uso na GTX 1650. Conferido em 2026-12-01.
 25. [ ] Criar o `vg-hdd` nos 100 GB do HDD:
     ```
     pvcreate /dev/sdX3

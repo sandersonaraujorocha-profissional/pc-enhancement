@@ -14,7 +14,7 @@ Regras:
 6. [X] C: com ≥ 90 GB livres: o inventário mostra 140 GB. Concluída em 2026-11-28.
 3. [X] BitLocker desligado em C: (totalmente descriptografado, sem protetores). Concluída em 2026-11-28.
 4. [X] Secure Boot já desativado. Concluída em 2026-11-28.
-5. [X] EFI: 35 MB usados, 61 MB livres, suficiente para o GRUB (kernels em `/boot` no Btrfs). Concluída em 2026-11-28.
+5. [X] EFI: 35 MB usados, 61 MB livres. Concluída em 2026-11-28. (Na instalação o Calamares recusou essa EFI; o GRUB ficou numa EFI nova de 1 GB.)
 10. [X] Relógio: Windows em UTC (`RealTimeIsUniversal=1`) e serviço W32Time automático (NTP.br). Hora conferida depois do reinício. Concluída em 2026-11-28.
 15. [X] SMART: os 3 discos saudáveis (480 GB com 75% de vida, 960 GB com 97%, HDD sem setores pendentes ou não corrigíveis). Concluída em 2026-11-28.
 11. [X] Recovery: deixar 1 GB não alocado encostado nele, para crescer se uma atualização do Windows pedir. Concluída em 2026-11-28.
@@ -50,6 +50,10 @@ Regras:
       3. Extensor USB 2.0 para afastar os dongles entre si e do PC.
       4. Placa PCIe Intel AX210/AX200 com antenas externas.
       5. Só no Linux: um segundo adaptador para separar controles e áudio.
+
+26. [ ] **(Opcional)** Variáveis EFI no Linux. O kernel registra `efi: Error mapping PA …` no boot, o `efivarfs` não é montado e o `efibootmgr` responde "EFI variables are not supported". Consequências: o Linux não consegue criar nem alterar entradas de boot (por isso o instalador falhou e a entrada "Manjaro" foi feita pelo `bcdedit` no Windows), e o hook `98-install-grub` do pacman termina com erro a cada atualização do GRUB (os arquivos são copiados mesmo assim). Contorno atual: manter as entradas pelo Windows. Investigar atualização da BIOS ou parâmetro do kernel.
+27. [ ] Mesclar o `/etc/default/grub.pacnew` (GRUB 2.16). Manter os valores atuais (menu visível, `os-prober` ligado, tema) e trazer só as opções novas `GRUB_DISABLE_BOOTNEXT` e `GRUB_BOOTNEXT_OMIT_INACTIVE`. Depois, `update-grub` e apagar o `.pacnew`.
+28. [ ] Instalar o LibreOffice (`libreoffice-fresh` + `libreoffice-fresh-pt-br`), que o instalador não chegou a instalar. Sem urgência.
 
 ## Limpeza de C: (medida em 2026-11-28)
 | Nível | Item | GB |

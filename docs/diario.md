@@ -35,3 +35,12 @@
 - Reinstalação do Manjaro (outra sessão): agora há um /boot ext4 separado (disco 1, partição 7, 1 GB) além da btrfs de 50 GB (partição 6). GRUB instalado com --no-nvram. Depois disso o Windows voltou a iniciar direto e o Manjaro sumiu do F11.
 - Causa: a EFI de 1 GB (partição 5) foi recriada, com um volume novo {0919ddcb-aee9-4e1b-8325-426e7fefa565}. A entrada {d61adafd-9683-11f1-a606-0024039e7597} ficou com 'device unknown' e a placa a tirou da ordem de boot.
 - Correção pelo Windows (bcdedit, só na cópia 'Manjaro'; {bootmgr} intacto): device → EFI de 1 GB atual, path \EFI\Manjaro\grubx64.efi, primeira na ordem de boot. Backup: C:\Users\ghost\bcd-backup\bcd-20261201-073752 (desfazer: bcdedit /import <backup>). Falta testar o reinício: se parar em 'grub>', gerar o grub.cfg pelo live (update-grub).
+- Dual boot confirmado: o GRUB (menu, timeout 5, os-prober) lista Manjaro e Windows e os dois iniciam. Teclado ABNT2 certo depois de ajuste manual nas configurações do GNOME; idioma em português.
+- Primeira sessão no Manjaro: chave SSH própria para o GitHub, Claude Code e VS Code instalados. Para isso houve um `pacman -Syu` (com `base-devel`): kernel 7.1 → 7.3 (`linux73` + `linux73-nvidia-open`), GRUB 2.14 → 2.16, systemd 262. O sistema reiniciou bem depois disso.
+- Conferência só de leitura: fstab por UUID com `@`, `@home`, `@cache`, `@log` (zstd:1, sem `noatime`) e `/boot` ext4; sem swap/zram; driver NVIDIA em uso; RTC em UTC; Timeshift instalado mas não configurado.
+- Diagnóstico: o firmware dá `efi: Error mapping PA …` e o Linux não acessa as variáveis EFI. Isso explica a falha do instalador no carregador de boot e a falta da entrada "Manjaro" na NVRAM. Pendência 26 criada (opcional).
+- O LibreOffice marcado no instalador não foi instalado: a instalação parou no carregador de boot, antes da etapa de pacotes. Nenhum resto do live ficou instalado. Pendência 28.
+- O GRUB 2.16 deixou um `/etc/default/grub.pacnew`. Pendência 27.
+- Tecla Super só abria o menu com o Super direito (`overlay-key = 'Super_R'`). Corrigido para `'Super'` (`gsettings`, reversível).
+- Docs atualizados: layout real do disco, `/boot` separado e seu efeito nos snapshots do Timeshift (guia, passo 23).
+- Dual boot confirmado: removidos os roteiros temporários `REPARO-GRUB.md` e `PRIMEIRO-BOOT.md` (continuam no histórico do Git).

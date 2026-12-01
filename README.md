@@ -3,8 +3,8 @@
 Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gradual. O Linux começa com 50 GB e cresce à medida que o Windows encolhe, sem backup completo e sem mover dados.
 
 ## Estado atual
-- **Fase:** 1, instalação. O Windows está pronto (C: encolhido em 55 GB, 65 GB livres no SSD 960 e 100 GB no HDD). Próximo: instalar seguindo o [guia, passos 9–20](docs/02-guia-instalacao.md) e depois o pós-instalação (passo 21 em diante).
-- **Agora:** gerar o menu do GRUB pelo live ([REPARO-GRUB.md](REPARO-GRUB.md)). Depois, [PRIMEIRO-BOOT.md](PRIMEIRO-BOOT.md) a partir do passo 2.
+- **Fase:** 1, pós-instalação. Dual boot funcionando: o GRUB lista Manjaro e Windows e os dois iniciam (confirmado em 2026-12-01).
+- **Agora:** pós-instalação do [guia, passo 22 em diante](docs/02-guia-instalacao.md#pós-instalação).
 - **O que falta:** [docs/pendencias.md](docs/pendencias.md)
 - **Histórico:** [docs/diario.md](docs/diario.md)
 
