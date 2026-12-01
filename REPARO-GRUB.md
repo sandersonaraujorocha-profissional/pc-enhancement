@@ -51,12 +51,19 @@ Esperado:
 
 Se faltar o `initramfs-…`, gere com `mkinitcpio -P`.
 
-## 5. Gerar o menu do GRUB (com o Windows)
+## 5. Reinstalar o GRUB e gerar o menu (com o Windows)
+Só rode depois de confirmar no passo 4 que o `/boot/efi` é o **`sdX5`**.
+
 ```bash
+ls -l /boot/grub/grub.cfg
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Manjaro --no-nvram --recheck
 pacman -Q os-prober || pacman -S --noconfirm os-prober
 grep -q '^GRUB_DISABLE_OS_PROBER=false' /etc/default/grub || echo 'GRUB_DISABLE_OS_PROBER=false' >> /etc/default/grub
 update-grub
 ```
+- O `ls` só registra se o menu já existia (para o diagnóstico). "No such file" é esperado.
+- O `grub-install` deve terminar com **"Installation finished. No error reported."** O `--no-nvram` mantém a entrada da placa criada pelo Windows, que já funciona.
+
 O `update-grub` deve mostrar:
 - **"Found linux image: /boot/vmlinuz-…"**
 - **"Found Windows Boot Manager on /dev/sdX1…"**
