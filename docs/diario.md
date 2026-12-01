@@ -32,3 +32,6 @@
 
 ## 2026-12-01
 - A entrada 'Manjaro' criada via bcdedit sobreviveu ao reinício e aparece na BIOS. O GRUB carrega, mas para no prompt 'grub>': falta o grub.cfg (etapa de bootloader do instalador incompleta). Próximo: live + chroot, conferir a instalação e update-grub com os-prober (REPARO-GRUB.md).
+- Reinstalação do Manjaro (outra sessão): agora há um /boot ext4 separado (disco 1, partição 7, 1 GB) além da btrfs de 50 GB (partição 6). GRUB instalado com --no-nvram. Depois disso o Windows voltou a iniciar direto e o Manjaro sumiu do F11.
+- Causa: a EFI de 1 GB (partição 5) foi recriada, com um volume novo {0919ddcb-aee9-4e1b-8325-426e7fefa565}. A entrada {d61adafd-9683-11f1-a606-0024039e7597} ficou com 'device unknown' e a placa a tirou da ordem de boot.
+- Correção pelo Windows (bcdedit, só na cópia 'Manjaro'; {bootmgr} intacto): device → EFI de 1 GB atual, path \EFI\Manjaro\grubx64.efi, primeira na ordem de boot. Backup: C:\Users\ghost\bcd-backup\bcd-20261201-073752 (desfazer: bcdedit /import <backup>). Falta testar o reinício: se parar em 'grub>', gerar o grub.cfg pelo live (update-grub).
