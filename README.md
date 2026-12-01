@@ -4,7 +4,7 @@ Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gra
 
 ## Estado atual
 - **Fase:** 1, instalação. O Windows está pronto (C: encolhido em 55 GB, 65 GB livres no SSD 960 e 100 GB no HDD). Próximo: instalar seguindo o [guia, passos 9–20](docs/02-guia-instalacao.md) e depois o pós-instalação (passo 21 em diante).
-- **Agora:** seguir o [PRIMEIRO-BOOT.md](PRIMEIRO-BOOT.md).
+- **Agora:** gerar o menu do GRUB pelo live ([REPARO-GRUB.md](REPARO-GRUB.md)). Depois, [PRIMEIRO-BOOT.md](PRIMEIRO-BOOT.md) a partir do passo 2.
 - **O que falta:** [docs/pendencias.md](docs/pendencias.md)
 - **Histórico:** [docs/diario.md](docs/diario.md)
 

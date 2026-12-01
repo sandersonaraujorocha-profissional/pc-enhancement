@@ -29,3 +29,6 @@
 - Manjaro instalado: EFI nova de 1 GB (o instalador recusou a de 100 MB) + btrfs de 50 GB, ~4 GB livres antes do Recovery.
 - Problema: o GRUB está em `\EFI\Manjaro\grubx64.efi`, mas a placa-mãe não tem a entrada 'Manjaro' na NVRAM e entra direto no Windows. A BIOS não oferece 'Add Boot Option'. Reparo via live + chroot (`REPARO-GRUB.md`).
 - Entrada de firmware 'Manjaro' criada pelo Windows (bcdedit) em vez do reparo via live: {d61adafd-9683-11f1-a606-0024039e7597} → \EFI\Manjaro\grubx64.efi (EFI nova), primeira na ordem de boot. Backup da BCD em C:\Users\ghost\bcd-backup\bcd-20261130-193438. Para desfazer: bcdedit /delete {d61adafd-9683-11f1-a606-0024039e7597}. Falta confirmar se a entrada sobrevive ao reinício.
+
+## 2026-12-01
+- A entrada 'Manjaro' criada via bcdedit sobreviveu ao reinício e aparece na BIOS. O GRUB carrega, mas para no prompt 'grub>': falta o grub.cfg (etapa de bootloader do instalador incompleta). Próximo: live + chroot, conferir a instalação e update-grub com os-prober (REPARO-GRUB.md).
