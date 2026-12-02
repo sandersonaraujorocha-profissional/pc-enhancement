@@ -4,7 +4,15 @@
 - `btrfs scrub` mensal (`btrfs-scrub@-.timer`).
 - Manter ≥ 15 GB livres. Medir com `sudo btrfs filesystem usage /`, nunca com `df`.
 - Se der "sem espaço" com espaço sobrando: `sudo btrfs balance start -dusage=50 /`.
-- O Timeshift cria um snapshot automático antes de cada `pamac upgrade`.
+
+## Timeshift
+- Snapshots só do `@` (sistema). `/home`, logs, cache, Docker e jogos ficam fora: restaurar não apaga nem volta configurações pessoais.
+- Automáticos: antes de cada atualização (até 3, no máximo 1 a cada 18 h) e semanais (2). Listar: `sudo timeshift --list`.
+- Cada atualização grande pode deixar vários GB presos no snapshot. Se a raiz passar de 35 GB usados, apagar os snapshots mais antigos.
+- **Restaurar** (pelo Timeshift ou iniciando o snapshot pelo menu "Manjaro snapshots" do GRUB):
+  1. `sudo timeshift --restore` e escolher o snapshot. Reiniciar.
+  2. Se o kernel mudou desde o snapshot: `sudo rsync -aHAX --delete --exclude=/efi --exclude=/lost+found /.bootbackup/ /boot/` e `sudo update-grub`. Reiniciar.
+  - Ao iniciar um snapshot pelo menu do GRUB, ele usa o kernel atual do `/boot`. Se for de antes de uma troca de kernel, pode falhar: use o Timeshift.
 
 ## Boot
 - `/boot` é ext4 separado (sdb7). Ele não entra nos snapshots do Timeshift: ver [guia, passo 23](02-guia-instalacao.md#pós-instalação).

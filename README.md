@@ -33,3 +33,4 @@ Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gra
 
 ## Modo de trabalho
 Cada passo segue o ciclo **checar → explicar e confirmar → executar → conferir → registrar** (pendências, diário, commit e push).
+Commit e push das alterações no repositório são feitos sem pedir ok (autorizado pelo dono em 2026-12-02). Ações destrutivas continuam exigindo "ok" (regra 5).

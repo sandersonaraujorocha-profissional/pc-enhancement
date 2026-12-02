@@ -50,10 +50,12 @@ No live, abra **"Install Manjaro Linux"** na tela de boas-vindas.
 22. [ ] Ajustar os subvolumes, a montagem e o swap. O instalador já criou `@`, `@home`, `@cache` e `@log`, com `compress=zstd:1`.
     - [X] `@docker` criado e montado em `/var/lib/docker`; `noatime` em todas as linhas btrfs; `/boot/efi` passou para depois de `/boot` no fstab (o instalador gravou na ordem inversa e o `findmnt --verify` acusava erro). Backup: `/etc/fstab.bak-20261201`. Feito em 2026-12-02.
     - [ ] zram (`zram-generator`): hoje não há swap nenhum.
-23. [ ] Timeshift em modo Btrfs, só `@`. O `timeshift-autosnap-manjaro` e o `grub-btrfs` já vêm instalados; o Timeshift ainda não foi configurado, mas o autosnap já criou um snapshot (`2026-12-01_08-03-42`, antes do `pacman -Syu`). Esse snapshot é do kernel 7.1, que não existe mais no `/boot`: é exatamente o caso abaixo. Não restaurar sem refazer o `/boot`.
-    - **Efeito do `/boot` separado:** o `/boot` (ext4) não entra nos snapshots, mas os módulos do kernel (`/usr/lib/modules`) estão no `@`. Restaurar um snapshot anterior a uma troca de kernel deixa o kernel do `/boot` sem os módulos correspondentes, e o sistema pode não iniciar com vídeo, rede etc. O mesmo vale para iniciar um snapshot pelo menu do `grub-btrfs`.
-    - **Mitigação:** um hook do pacman que copia o `/boot` para dentro do `@` (ex.: `/.bootbackup`) antes de cada atualização. Assim o snapshot leva junto a cópia do `/boot` daquele momento.
-    - **Depois de restaurar um snapshot:** copiar `/.bootbackup` de volta para o `/boot` (ou reinstalar o pacote do kernel) e rodar `update-grub`.
+23. [X] Timeshift em modo Btrfs, só `@`, com `timeshift-autosnap-manjaro` e `grub-btrfs`. Feito em 2026-12-02.
+    - **Retenção:** autosnap antes de cada atualização (até 3, no máximo 1 a cada 18 h) + 2 semanais. Sem diários e sem snapshot no boot. O agendamento usa o `cronie` (habilitado). Backup da configuração original: `/etc/timeshift/timeshift.json.bak-20261202`.
+    - **Efeito do `/boot` separado:** o `/boot` (ext4) não entra nos snapshots, mas os módulos do kernel (`/usr/lib/modules`) estão no `@`. Sem cuidado, restaurar um snapshot anterior a uma troca de kernel deixaria o kernel do `/boot` sem os módulos correspondentes.
+    - **Mitigação:** o hook `/etc/pacman.d/hooks/00-bootbackup.hook` roda `/usr/local/bin/bootbackup` antes do autosnap, em toda atualização. Ele copia o `/boot` para `/.bootbackup` (dentro do `@`) com `rsync`, só o que mudou, e anuncia na saída do pacman: "Backup do /boot para /.bootbackup…" seguido de "/boot sem mudanças" ou "N arquivo(s) atualizado(s) em X s". Medido: 1,0 s na primeira cópia (405 arquivos), 0,1 s depois.
+    - **Restaurar um snapshot:** ver [manutenção](04-manutencao.md#timeshift).
+    - Snapshot base: `2026-12-02_06-18-43` (kernel 7.3, VS Code). O snapshot automático de 01/12 (kernel 7.1, ~7 GiB exclusivos) foi apagado.
 24. [X] Drivers NVIDIA via `mhwd`: `video-nvidia` instalado pelo instalador (driver aberto 620, `linux73-nvidia-open`), em uso na GTX 1650. Conferido em 2026-12-01.
 25. [ ] Criar o `vg-hdd` nos 100 GB do HDD:
     ```
