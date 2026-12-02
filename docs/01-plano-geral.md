@@ -4,8 +4,8 @@
 | Disco | Tipo | Layout | Papel |
 |---|---|---|---|
 | Kingston 480 GB | SSD | EFI 100 MB · MSR · C: · EFI 1 GB · btrfs 50 GB · /boot 1 GB · ~3 GB livres · Recovery 1 GB | Sistema (Windows → Linux) |
-| Kingston 960 GB | SSD | MSR · D: (98% cheio) | Jogos |
-| WD 2 TB | HDD | MSR · E: (97% cheio) · 63 GB não alocados | Jogos e dados |
+| Kingston 960 GB | SSD | MSR · D: 829 GB · 65 GB não alocados (futuro `vg-ssd`) | Jogos |
+| WD 2 TB | HDD | MSR · E: 1.763 GB · 100 GB não alocados (futuro `vg-hdd`) | Jogos e dados |
 
 ## Sistema: Btrfs no SSD 480 GB
 - Layout atual (2026-12-01):
