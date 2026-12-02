@@ -28,13 +28,14 @@ Regras:
 
 ## Dependem da interação manual do dono
 17. [ ] Marcar no [doc 05](05-softwares.md) o que é essencial e o que é desejável.
-13. [ ] Conferir a compatibilidade dos jogos (ProtonDB e anti-cheat).
+13. [ ] Antes de desinstalar um jogo no Windows: conferir ProtonDB e anti-cheat e testar no Linux (jogos da Steam são baixados de novo na biblioteca Linux). Feito jogo a jogo.
 12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
 7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
 18. [ ] **(Opcional, folga extra para o Windows)** Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
 23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passos 29–31](02-guia-instalacao.md)). Depende de 20.
 21. [ ] Configurar o modo jogo/desktop pelo controle. Depende de 20.
 22. [ ] Overlay ([futuro-overlay](futuro-overlay.md)). Depende de 21.
+29. [ ] Validar controles e Bluetooth no sistema instalado (a 16 validou só no live): parear DS4/DualSense, testar o Xbox por cabo e os genéricos, conferir no Gamepad Tester e num jogo pela Steam.
 25. [ ] **(Opcional)** Melhorar a estabilidade do Bluetooth e dos receptores 2,4 GHz. Depende da instalação. Detalhes em [06-hardware](06-hardware.md#instabilidade-24-ghz).
     - **Requisito:** o Bluetooth precisa funcionar, mesmo que não no melhor estado. O funcionamento básico é validado na pendência 16.
     - **Testes, à mesma distância de 3 a 5 m:**

@@ -65,3 +65,4 @@
 - Decisão do dono: jogos da Steam não serão copiados do Windows, e sim baixados de novo no Linux; só outros arquivos são copiados manualmente do NTFS com o tempo. Guia (passo 27) e ciclo de expansão ajustados.
 - Proton validado: Alice: Madness Returns (só Windows) rodou como esperado com o Proton Experimental.
 - Pendências reorganizadas: primeiro o que o Claude executa, no fim o que depende da interação manual do dono. Pendência 28 (LibreOffice) removida a pedido do dono; o número 28 não será reutilizado.
+- Pendência 13 reescrita (conferir e testar no Linux antes de desinstalar no Windows). Criada a 29 (controles e Bluetooth no sistema instalado). Pendência 23 mantida: ainda há saves de emuladores no Windows; será feito um script de backup no Windows.
