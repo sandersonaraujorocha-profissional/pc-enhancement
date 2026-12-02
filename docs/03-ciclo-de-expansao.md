@@ -2,7 +2,7 @@
 
 Repetir quantas vezes quiser.
 
-1. [ ] No Windows: liberar espaço (jogos: desinstalar e baixar de novo no Linux).
+1. [ ] No Linux: copiar o jogo do NTFS (montado só leitura) para o volume Linux e validar que roda. Só então, no Windows, desinstalar/apagar a cópia do NTFS.
 2. [ ] No Windows: Gerenciamento de Disco → Diminuir volume. Deixar o espaço não alocado.
 3. [ ] No Linux: criar uma partição no espaço não alocado (`gdisk` ou GNOME Discos), sem formatar.
 4. [ ] Adicionar ao pool do disco:

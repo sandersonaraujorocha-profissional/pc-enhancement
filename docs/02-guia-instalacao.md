@@ -69,8 +69,8 @@ No live, abra **"Install Manjaro Linux"** na tela de boas-vindas.
     - Feito em 2026-12-02 (via `pkexec`): partição 3 "Linux LVM" acrescentada no espaço livre do fim de cada disco (MSR e NTFS intactos), identificando os discos pelo número de série. `vg-hdd/jogos` 100 GiB e `vg-ssd/jogos` 65 GiB, ext4 `-m 1`, rótulos `jogos-hdd` e `jogos-ssd`.
     - fstab: `defaults,noatime,nofail,x-gvfs-show` (aparecem como **Jogos HDD** e **Jogos SSD** no Arquivos). Pastas com o usuário como dono.
     - Backups das tabelas de partição (antes da mudança): `~/backup-gpt-sda-…-20261202.sfdisk` e `~/backup-gpt-sdc-…-20261202.sfdisk`. Backup do fstab: `/etc/fstab.bak-20261202`.
-26. [ ] Montar D: e E: via `ntfs3` (fstab por UUID).
-27. [ ] Steam e bibliotecas.
+26. [ ] Montar D: e E: via `ntfs3` (fstab por UUID), **somente leitura** (`ro`), visíveis no Arquivos. C: também `ro`, sob demanda (`noauto`). Decisão de 2026-12-02: o Linux nunca escreve no NTFS; os jogos são copiados para os volumes Linux conforme forem validados.
+27. [ ] Steam com bibliotecas em `/mnt/jogos-ssd` e `/mnt/jogos-hdd`. Migrar jogos copiando do NTFS (pasta em `steamapps/common` + `appmanifest_<id>.acf`) em vez de baixar de novo.
 28. [ ] Softwares do [doc 05](05-softwares.md).
 
 ## Facultativo: saves dos emuladores
