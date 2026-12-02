@@ -47,9 +47,9 @@ No live, abra **"Install Manjaro Linux"** na tela de boas-vindas.
 
 ## Pós-instalação
 21. [X] Relógio: o Windows já está em UTC (pendência 10). No Linux, manter o padrão (`timedatectl` deve mostrar `RTC in local TZ: no`). Conferido em 2026-12-01.
-22. [ ] Ajustar os subvolumes, a montagem e o swap. O instalador já criou `@`, `@home`, `@cache` e `@log`, com `compress=zstd:1`.
+22. [X] Ajustar os subvolumes, a montagem e o swap. O instalador já criou `@`, `@home`, `@cache` e `@log`, com `compress=zstd:1`.
     - [X] `@docker` criado e montado em `/var/lib/docker`; `noatime` em todas as linhas btrfs; `/boot/efi` passou para depois de `/boot` no fstab (o instalador gravou na ordem inversa e o `findmnt --verify` acusava erro). Backup: `/etc/fstab.bak-20261201`. Feito em 2026-12-02.
-    - [ ] zram (`zram-generator`): hoje não há swap nenhum.
+    - [X] zram: `zram-generator` com `/etc/systemd/zram-generator.conf` (metade da RAM, máx. 8 GB, zstd, prioridade 100) → `/dev/zram0` de 7,5 GB. Ajustes da ArchWiki em `/etc/sysctl.d/99-vm-zram-parameters.conf` (`swappiness` 180, `page-cluster` 0). Feito em 2026-12-02.
 23. [X] Timeshift em modo Btrfs, só `@`, com `timeshift-autosnap-manjaro` e `grub-btrfs`. Feito em 2026-12-02.
     - **Retenção:** autosnap antes de cada atualização (até 3, no máximo 1 a cada 18 h) + 2 semanais. Sem diários e sem snapshot no boot. O agendamento usa o `cronie` (habilitado). Backup da configuração original: `/etc/timeshift/timeshift.json.bak-20261202`.
     - **Efeito do `/boot` separado:** o `/boot` (ext4) não entra nos snapshots, mas os módulos do kernel (`/usr/lib/modules`) estão no `@`. Sem cuidado, restaurar um snapshot anterior a uma troca de kernel deixaria o kernel do `/boot` sem os módulos correspondentes.
