@@ -63,3 +63,4 @@
 - Passo 27 iniciado: `steam` e `lib32-vulkan-icd-loader` instalados do `multilib` (o driver Vulkan 32 bits é o `lib32-nvidia-utils`, que já estava instalado). Falta o primeiro login, as bibliotecas e o teste de migração de um jogo.
 - Steam: login feito, Proton Experimental como ferramenta padrão (nas versões novas da Steam isso já liga o Steam Play para todos os títulos). Bibliotecas em `/mnt/jogos-ssd/SteamLibrary` e `/mnt/jogos-hdd/SteamLibrary`. Spin Rhythm XD confirmado nativo (binários ELF, roda no Steam Linux Runtime); Alice: Madness Returns baixando para testar o Proton.
 - Decisão do dono: jogos da Steam não serão copiados do Windows, e sim baixados de novo no Linux; só outros arquivos são copiados manualmente do NTFS com o tempo. Guia (passo 27) e ciclo de expansão ajustados.
+- Proton validado: Alice: Madness Returns (só Windows) rodou como esperado com o Proton Experimental.
