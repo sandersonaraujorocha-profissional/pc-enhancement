@@ -1,45 +1,100 @@
 # Inventário de discos
 
-Gerado em 2026-11-29 09:27 no Windows por `scripts/windows/inventario-discos.ps1`.
+Gerado em 2026-12-02 06:31 no Linux por `scripts/linux/inventario-discos.sh`.
 
-## Disco 0: WDC WD20EZAZ-00L9GB0
+## Discos e partições
+```
+NAME                SIZE TYPE FSTYPE      LABEL     MOUNTPOINTS     MODEL
+sda                 1,8T disk                                       WDC WD20EZAZ-00L9GB0
+├─sda1               16M part                                       
+├─sda2              1,7T part ntfs                                  
+└─sda3              100G part LVM2_member                           
+  └─vg--hdd-jogos   100G lvm  ext4        jogos-hdd /mnt/jogos-hdd  
+sdb               447,1G disk                                       KINGSTON SA400S37480G
+├─sdb1              100M part vfat                                  
+├─sdb2               16M part                                       
+├─sdb3              391G part ntfs                                  
+├─sdb4              994M part ntfs                                  
+├─sdb5                1G part vfat                  /boot/efi       
+├─sdb6               50G part btrfs                 /var/lib/docker 
+│                                                   /var/log        
+│                                                   /home           
+│                                                   /var/cache      
+│                                                   /               
+└─sdb7                1G part ext4                  /boot           
+sdc               894,3G disk                                       KINGSTON SA400S37960G
+├─sdc1               16M part                                       
+├─sdc2            829,2G part ntfs                                  
+└─sdc3               65G part LVM2_member                           
+  └─vg--ssd-jogos    65G lvm  ext4        jogos-ssd /mnt/jogos-ssd  
+zram0               7,5G disk swap        zram0     [SWAP]          
+```
 
-- Tipo: HDD · Estilo: GPT · Tamanho: 1.863,02 GB · Saúde: Healthy
-- Maior espaço não alocado: 100,00 GB
+## Espaço livre por disco
+```
+/dev/sda
+/dev/sdb
+/dev/sdc
+/dev/zram0
+```
 
-| # | Letra | Tipo | Início (GB) | Tamanho (GB) | FS | Livre (GB) |
-|---|---|---|---|---|---|---|
-| 1 |  | Reserved | 0,00 | 0,02 |  |  |
-| 2 | E: | Basic | 0,02 | 1.763,00 | NTFS | 166,98 |
+## Btrfs (sistema)
+```
+Label: none  uuid: 41cf92e3-c4c1-456e-89ac-8974cdebc147
+	Total devices 1 FS bytes used 10.80GiB
+	devid    1 size 50.00GiB used 18.02GiB path /dev/sdb6
+Overall:
+    Device size:		          50.00GiB
+    Device allocated:		          18.02GiB
+    Device unallocated:		          31.98GiB
+    Device missing:		           0.00GiB
+    Device slack:		           0.00GiB
+    Used:			          11.23GiB
+    Free (estimated):		          37.60GiB	(min: 21.61GiB)
+    Free (statfs, df):		          37.60GiB
+    Data ratio:			              1.00
+    Metadata ratio:		              2.00
+    Global reserve:		           0.04GiB	(used: 0.00GiB)
+    Multiple profiles:		                no
 
-## Disco 1: KINGSTON SA400S37480G
+Data,single: Size:16.01GiB, Used:10.38GiB (64.85%)
+   /dev/sdb6	  16.01GiB
 
-- Tipo: SSD · Estilo: GPT · Tamanho: 447,13 GB · Saúde: Healthy
-- Maior espaço não alocado: 55,01 GB
+Metadata,DUP: Size:1.00GiB, Used:0.42GiB (42.27%)
+   /dev/sdb6	   2.00GiB
 
-| # | Letra | Tipo | Início (GB) | Tamanho (GB) | FS | Livre (GB) |
-|---|---|---|---|---|---|---|
-| 1 |  | System | 0,00 | 0,10 |  |  |
-| 2 |  | Reserved | 0,10 | 0,02 |  |  |
-| 3 | C: | Basic | 0,11 | 391,03 | NTFS | 111,36 |
-| 4 |  | Recovery | 446,16 | 0,97 | NTFS | 0,10 |
+System,DUP: Size:0.01GiB, Used:0.00GiB (0.20%)
+   /dev/sdb6	   0.02GiB
 
-## Disco 2: KINGSTON SA400S37960G
+Unallocated:
+   /dev/sdb6	  31.98GiB
+```
 
-- Tipo: SSD · Estilo: GPT · Tamanho: 894,25 GB · Saúde: Healthy
-- Maior espaço não alocado: 65,00 GB
+## LVM (jogos)
+```
+  PV         VG     Fmt  Attr PSize   PFree
+  /dev/sda3  vg-hdd lvm2 a--  100,00g    0 
+  /dev/sdc3  vg-ssd lvm2 a--   65,00g    0 
 
-| # | Letra | Tipo | Início (GB) | Tamanho (GB) | FS | Livre (GB) |
-|---|---|---|---|---|---|---|
-| 1 |  | Reserved | 0,00 | 0,02 |  |  |
-| 2 | D: | Basic | 0,02 | 829,24 | NTFS | 73,61 |
+  VG     #PV #LV #SN Attr    VSize   VFree
+  vg-hdd   1   1   0 wz--n-- 100,00g    0 
+  vg-ssd   1   1   0 wz--n--  65,00g    0 
 
-## Disco 3: Generic Flash Disk
+  LV    VG     Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  jogos vg-hdd -wi-ao---- 100,00g                                                    
+  jogos vg-ssd -wi-ao----  65,00g                                                    
+```
 
-- Tipo: Unspecified · Estilo: MBR · Tamanho: 7,29 GB · Saúde: Healthy
-- Maior espaço não alocado: 4,93 GB
-
-| # | Letra | Tipo | Início (GB) | Tamanho (GB) | FS | Livre (GB) |
-|---|---|---|---|---|---|---|
-| 1 | G: | Unknown | 4,93 | 0,00 | FAT | 0,00 |
-
+## Uso
+```
+Sist. Arq.                Tipo   Tam. Usado Disp. Uso% Montado em
+/dev/sdb6                 btrfs   50G   12G   38G  24% /
+/dev/sdb6                 btrfs   50G   12G   38G  24% /var/cache
+/dev/sdb6                 btrfs   50G   12G   38G  24% /home
+/dev/sdb6                 btrfs   50G   12G   38G  24% /var/log
+/dev/sdb7                 ext4   974M  173M  735M  19% /boot
+/dev/sdb5                 vfat  1023M  200K 1023M   1% /boot/efi
+/dev/sdb6                 btrfs   50G   12G   38G  24% /var/lib/docker
+/dev/mapper/vg--hdd-jogos ext4    98G   32K   97G   1% /mnt/jogos-hdd
+/dev/mapper/vg--ssd-jogos ext4    64G   32K   63G   1% /mnt/jogos-ssd
+```
