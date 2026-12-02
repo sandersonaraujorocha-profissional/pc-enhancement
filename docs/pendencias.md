@@ -2,7 +2,7 @@
 
 Regras:
 - O número de cada item é fixo.
-- A ordem segue as dependências: primeiro o que não depende de nada.
+- Primeiro o que o Claude executa sozinho; no fim, o que depende da interação manual do dono. Dentro de cada grupo, a ordem segue as dependências.
 - Item concluído vira `[X]` com a data.
 
 ## Concluídas
@@ -21,23 +21,20 @@ Regras:
 24. [X] D: e E: limpos e já encolhidos: 100 GB não alocados no HDD e 65 GB no SSD 960, reservados para o vg-hdd e o vg-ssd. Concluída em 2026-11-28.
 16. [X] Live USB: vídeo NVIDIA 4K com escala, rede, som HDMI, Bluetooth (dongle + pareamento), controles Xbox (cabo) e DS4/DualSense (BT) validados no Gamepad Tester. Concluída em 2026-11-29.
 
-## Nível 0 – sem dependências
-7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
-13. [ ] Conferir a compatibilidade dos jogos (ProtonDB e anti-cheat).
-17. [ ] Marcar no [doc 05](05-softwares.md) o que é essencial e o que é desejável.
-
-## Nível 1
-18. [ ] **(Opcional, folga extra para o Windows)** Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
-12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
-
-## Portão para encolher C:
-**Liberado em 2026-11-29**: 3, 5, 6, 11, 15 e 16 concluídas.
-
-## Depois da instalação
+## Claude executa
+27. [ ] Mesclar o `/etc/default/grub.pacnew` (GRUB 2.16). Manter os valores atuais (menu visível, `os-prober` ligado, tema) e trazer só as opções novas `GRUB_DISABLE_BOOTNEXT` e `GRUB_BOOTNEXT_OMIT_INACTIVE`. Depois, `update-grub` e apagar o `.pacnew`.
+26. [ ] **(Opcional)** Variáveis EFI no Linux. O kernel registra `efi: Error mapping PA …` no boot, o `efivarfs` não é montado e o `efibootmgr` responde "EFI variables are not supported". Consequências: o Linux não consegue criar nem alterar entradas de boot (por isso o instalador falhou e a entrada "Manjaro" foi feita pelo `bcdedit` no Windows), e o hook `98-install-grub` do pacman termina com erro a cada atualização do GRUB (os arquivos são copiados mesmo assim). Contorno atual: manter as entradas pelo Windows. Investigar atualização da BIOS ou parâmetro do kernel.
 20. [ ] Instalar e validar os softwares essenciais, incluindo o acesso remoto: RustDesk externo com prompt de admin, Sunshine e GNOME Remote Desktop na LAN. Depende de 17.
+
+## Dependem da interação manual do dono
+17. [ ] Marcar no [doc 05](05-softwares.md) o que é essencial e o que é desejável.
+13. [ ] Conferir a compatibilidade dos jogos (ProtonDB e anti-cheat).
+12. [ ] Escolher a ordem dos jogos a sair de D: e E:. Depende de 13.
+7. [ ] Copiar saves locais e documentos para a nuvem ou um pendrive.
+18. [ ] **(Opcional, folga extra para o Windows)** Limpar C: (tabela abaixo). Os níveis A e B estão autorizados. O nível C depende de 7.
+23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passos 29–31](02-guia-instalacao.md)). Depende de 20.
 21. [ ] Configurar o modo jogo/desktop pelo controle. Depende de 20.
 22. [ ] Overlay ([futuro-overlay](futuro-overlay.md)). Depende de 21.
-23. [ ] **(Facultativa)** Pacote de saves dos emuladores, do Windows para o Linux ([guia, passos 29–31](02-guia-instalacao.md)). Depende de 20.
 25. [ ] **(Opcional)** Melhorar a estabilidade do Bluetooth e dos receptores 2,4 GHz. Depende da instalação. Detalhes em [06-hardware](06-hardware.md#instabilidade-24-ghz).
     - **Requisito:** o Bluetooth precisa funcionar, mesmo que não no melhor estado. O funcionamento básico é validado na pendência 16.
     - **Testes, à mesma distância de 3 a 5 m:**
@@ -51,9 +48,8 @@ Regras:
       4. Placa PCIe Intel AX210/AX200 com antenas externas.
       5. Só no Linux: um segundo adaptador para separar controles e áudio.
 
-26. [ ] **(Opcional)** Variáveis EFI no Linux. O kernel registra `efi: Error mapping PA …` no boot, o `efivarfs` não é montado e o `efibootmgr` responde "EFI variables are not supported". Consequências: o Linux não consegue criar nem alterar entradas de boot (por isso o instalador falhou e a entrada "Manjaro" foi feita pelo `bcdedit` no Windows), e o hook `98-install-grub` do pacman termina com erro a cada atualização do GRUB (os arquivos são copiados mesmo assim). Contorno atual: manter as entradas pelo Windows. Investigar atualização da BIOS ou parâmetro do kernel.
-27. [ ] Mesclar o `/etc/default/grub.pacnew` (GRUB 2.16). Manter os valores atuais (menu visível, `os-prober` ligado, tema) e trazer só as opções novas `GRUB_DISABLE_BOOTNEXT` e `GRUB_BOOTNEXT_OMIT_INACTIVE`. Depois, `update-grub` e apagar o `.pacnew`.
-28. [ ] Instalar o LibreOffice (`libreoffice-fresh` + `libreoffice-fresh-pt-br`), que o instalador não chegou a instalar. Sem urgência.
+## Portão para encolher C:
+**Liberado em 2026-11-29**: 3, 5, 6, 11, 15 e 16 concluídas.
 
 ## Limpeza de C: (medida em 2026-11-28)
 | Nível | Item | GB |

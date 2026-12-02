@@ -64,3 +64,4 @@
 - Steam: login feito, Proton Experimental como ferramenta padrão (nas versões novas da Steam isso já liga o Steam Play para todos os títulos). Bibliotecas em `/mnt/jogos-ssd/SteamLibrary` e `/mnt/jogos-hdd/SteamLibrary`. Spin Rhythm XD confirmado nativo (binários ELF, roda no Steam Linux Runtime); Alice: Madness Returns baixando para testar o Proton.
 - Decisão do dono: jogos da Steam não serão copiados do Windows, e sim baixados de novo no Linux; só outros arquivos são copiados manualmente do NTFS com o tempo. Guia (passo 27) e ciclo de expansão ajustados.
 - Proton validado: Alice: Madness Returns (só Windows) rodou como esperado com o Proton Experimental.
+- Pendências reorganizadas: primeiro o que o Claude executa, no fim o que depende da interação manual do dono. Pendência 28 (LibreOffice) removida a pedido do dono; o número 28 não será reutilizado.
