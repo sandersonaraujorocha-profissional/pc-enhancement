@@ -71,7 +71,7 @@ No live, abra **"Install Manjaro Linux"** na tela de boas-vindas.
     - Backups das tabelas de partição (antes da mudança): `~/backup-gpt-sda-…-20261202.sfdisk` e `~/backup-gpt-sdc-…-20261202.sfdisk`. Backup do fstab: `/etc/fstab.bak-20261202`.
 26. [X] Montar D: e E: via `ntfs3` (fstab por UUID), **somente leitura** (`ro`), visíveis no Arquivos. C: também `ro`, sob demanda (`noauto`). Decisão de 2026-12-02: o Linux nunca escreve no NTFS; os jogos são copiados para os volumes Linux conforme forem validados.
     - Feito em 2026-12-02: `/mnt/win-d` e `/mnt/win-e` (montam no boot) e `/mnt/win-c` (sob demanda), opções `ro,noatime,nofail,uid,gid,umask=022,x-gvfs-show`. Aparecem no Arquivos como Windows C/D/E, sempre só leitura. Backup do fstab: `/etc/fstab.bak-20261202-ntfs`.
-27. [ ] Steam com bibliotecas em `/mnt/jogos-ssd` e `/mnt/jogos-hdd`. Migrar jogos copiando do NTFS (pasta em `steamapps/common` + `appmanifest_<id>.acf`) em vez de baixar de novo.
+27. [X] Steam com bibliotecas em `/mnt/jogos-ssd/SteamLibrary` e `/mnt/jogos-hdd/SteamLibrary`, Proton Experimental como padrão. Feito em 2026-12-02. Os jogos da Steam **não** são migrados do Windows: são baixados de novo no Linux. Outros arquivos (emuladores, saves, documentos) o dono copia manualmente do NTFS com o tempo. Primeiro teste com Proton: Alice: Madness Returns.
 28. [ ] Softwares do [doc 05](05-softwares.md).
 
 ## Facultativo: saves dos emuladores

@@ -2,7 +2,7 @@
 
 Repetir quantas vezes quiser.
 
-1. [ ] No Linux: copiar o jogo do NTFS (montado só leitura) para o volume Linux e validar que roda. Só então, no Windows, desinstalar/apagar a cópia do NTFS.
+1. [ ] No Linux: garantir que o que sai do Windows já funciona no Linux. Jogos da Steam: baixar de novo pela biblioteca Linux. Outros arquivos: copiar do NTFS (montado só leitura). Só então, no Windows, desinstalar ou apagar a cópia do NTFS.
 2. [ ] No Windows: Gerenciamento de Disco → Diminuir volume. Deixar o espaço não alocado.
 3. [ ] No Linux: criar uma partição no espaço não alocado (`gdisk` ou GNOME Discos), sem formatar.
 4. [ ] Adicionar ao pool do disco:
