@@ -44,3 +44,8 @@
 - Tecla Super só abria o menu com o Super direito (`overlay-key = 'Super_R'`). Corrigido para `'Super'` (`gsettings`, reversível).
 - Docs atualizados: layout real do disco, `/boot` separado e seu efeito nos snapshots do Timeshift (guia, passo 23).
 - Dual boot confirmado: removidos os roteiros temporários `REPARO-GRUB.md` e `PRIMEIRO-BOOT.md` (continuam no histórico do Git).
+
+## 2026-12-02
+- Saúde conferida: boot normal, nenhum serviço com falha, btrfs sem erros, GPU ok. Avisos de log benignos (ACPI da BIOS, `irq 7` do GPIO AMD, chaveiro não destravado pelo login automático).
+- Passo 22, bloco 1 (via `pkexec`): subvolume `@docker` criado e montado em `/var/lib/docker`, `noatime` em todas as montagens btrfs. A primeira tentativa foi revertida automaticamente porque o `findmnt --verify` acusou um erro antigo do instalador (`/boot/efi` antes de `/boot` no fstab); corrigida a ordem, passou. Backup: `/etc/fstab.bak-20261201`.
+- Encontrado um snapshot do Timeshift criado pelo autosnap antes do `pacman -Syu` de 01/12 (kernel 7.1). Registrado no guia, passo 23: não restaurar sem refazer o `/boot`.
