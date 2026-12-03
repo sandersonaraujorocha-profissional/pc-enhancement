@@ -66,3 +66,7 @@
 - Proton validado: Alice: Madness Returns (só Windows) rodou como esperado com o Proton Experimental.
 - Pendências reorganizadas: primeiro o que o Claude executa, no fim o que depende da interação manual do dono. Pendência 28 (LibreOffice) removida a pedido do dono; o número 28 não será reutilizado.
 - Pendência 13 reescrita (conferir e testar no Linux antes de desinstalar no Windows). Criada a 29 (controles e Bluetooth no sistema instalado). Pendência 23 mantida: ainda há saves de emuladores no Windows; será feito um script de backup no Windows.
+
+## 2026-12-03
+- Google Chrome 158.0.8127.107 instalado pelo AUR (`google-chrome`, mantenedor Christian Heusel): PKGBUILD lido antes, `.deb` oficial de `dl.google.com` com SHA-512 conferido, montado com `makepkg` pelo usuário e instalado com `pacman -U`. Dependência `ttf-liberation` instalada do repositório.
+- Atenção: pacotes do AUR (Chrome e VS Code) não são atualizados pelo `pacman -Syu`, e o AUR está desligado no pamac.

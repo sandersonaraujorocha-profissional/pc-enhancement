@@ -14,6 +14,10 @@
   2. Se o kernel mudou desde o snapshot: `sudo rsync -aHAX --delete --exclude=/efi --exclude=/lost+found /.bootbackup/ /boot/` e `sudo update-grub`. Reiniciar.
   - Ao iniciar um snapshot pelo menu do GRUB, ele usa o kernel atual do `/boot`. Se for de antes de uma troca de kernel, pode falhar: use o Timeshift.
 
+## Pacotes do AUR
+- Instalados: `google-chrome` e `visual-studio-code-bin`. Listar: `pacman -Qm`.
+- O `pacman -Syu` não os atualiza. Hoje o AUR está desligado no pamac, então a atualização é manual: baixar o PKGBUILD novo, ler, `makepkg` e `pacman -U`.
+
 ## Boot
 - `/boot` é ext4 separado (sdb7). Ele não entra nos snapshots do Timeshift: ver [guia, passo 23](02-guia-instalacao.md#pós-instalação).
 - A cada atualização do pacote `grub`, o hook `98-install-grub` roda o `grub-install` sozinho. Hoje ele termina com "efibootmgr falhou ao registar a entrada" porque o Linux não acessa as variáveis EFI (pendência 26). É esperado: os arquivos do GRUB são atualizados e o `update-grub` roda em seguida. Conferir que a saída mostra "Encontrado Windows Boot Manager".
