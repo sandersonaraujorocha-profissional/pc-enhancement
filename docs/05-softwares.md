@@ -8,6 +8,7 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 | Sunshine | Nativo, transmitindo em 1080p | NVENC da GTX 1650 sem AV1. Captura KMS via `setcap cap_sys_admin+p` | |
 | Lossless Scaling | `lsfg-vk` (exige o LS da Steam) + FSR do gamescope | Projeto da comunidade | |
 | MSI Afterburner | MangoHud + GOverlay (atalho Shift+F12) | Só monitoramento | |
+| Gerenciador de Tarefas / monitor no canto da tela | **Vitals** (extensão GNOME na barra superior: CPU, RAM, temperaturas, rede, armazenamento) + **Mission Center** (janela com gráficos, GPU NVIDIA e processos). Ambos no repositório oficial | Só monitoramento | essencial |
 | Docker | Docker Engine + Compose, dados no subvolume `@docker` | — | |
 | Godot | Nativo | — | |
 | OBS | Nativo, com NVENC | Precisa do driver NVIDIA proprietário | |
