@@ -16,7 +16,7 @@
 
 ## Pacotes do AUR
 - Instalados: `google-chrome` e `visual-studio-code-bin`. Listar: `pacman -Qm`.
-- O `pacman -Syu` não os atualiza. Hoje o AUR está desligado no pamac, então a atualização é manual: baixar o PKGBUILD novo, ler, `makepkg` e `pacman -U`.
+- O `pacman -Syu` não os atualiza. O AUR está ligado no pamac (desde 2026-12-03): a loja avisa e atualiza junto com o sistema. Ao atualizar um pacote do AUR, vale olhar o que mudou no PKGBUILD.
 
 ## Boot
 - `/boot` é ext4 separado (sdb7). Ele não entra nos snapshots do Timeshift: ver [guia, passo 23](02-guia-instalacao.md#pós-instalação).
