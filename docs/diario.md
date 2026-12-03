@@ -72,3 +72,4 @@
 - Atenção: pacotes do AUR (Chrome e VS Code) não são atualizados pelo `pacman -Syu`, e o AUR está desligado no pamac.
 - Doc 05: monitor de recursos no canto da tela adicionado como essencial (Vitals + Mission Center, repositório oficial).
 - AUR ligado no pamac (`EnableAUR` e `CheckAURUpdates`; backup em `/etc/pamac.conf.bak-20261203`). Chrome e VS Code passam a ser atualizados pela loja.
+- Doc 05: Free Download Manager (versão Linux oficial, pelo AUR) adicionado como essencial, por escolha do dono em vez do Persepolis.

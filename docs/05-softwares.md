@@ -15,6 +15,7 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 | Blender | Nativo, com CUDA/OptiX | Precisa do driver NVIDIA proprietário | |
 | VSCode | `visual-studio-code-bin` (AUR, build da Microsoft) | O `code` do repo oficial não tem o marketplace da Microsoft | |
 | qBittorrent | Nativo | — | |
+| Free Download Manager | Nativo (AUR `freedownloadmanager`, pacote do site oficial) + extensão do Chrome | Em 2020–2022 o site entregou a alguns usuários de Linux um `.deb` com backdoor (corrigido pelo fabricante em 2023). Conferir o PKGBUILD a cada atualização | essencial |
 | Chrome | `google-chrome` (AUR) | — | |
 | Controle Xbox (cabo) | Kernel (`xpad`) | — | |
 | DS4 / DualSense (Bluetooth) / genéricos | Kernel (`hid-playstation`/`hid-sony`) + InputPlumber (emula XInput). Pareamento: parear de novo em cada sistema. | Genéricos variam | |
