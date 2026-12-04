@@ -75,3 +75,5 @@
 - Doc 05: Free Download Manager (versão Linux oficial, pelo AUR) adicionado como essencial, por escolha do dono em vez do Persepolis.
 - Softwares 1/13: lsfg-vk 2.0.0 + lib32-lsfg-vk instalados pelo AUR (versão compilada do código oficial, mantenedor Mark Wagie; escolhida porque o Alice: Madness Returns é 32 bits). Interface no menu: "Configure lsfg-vk". `lsfg-vk-cli healthcheck` ok.
 - Problema: o Lossless Scaling da Steam está na versão 3.2.2, e o lsfg-vk 2.0 só reconhece o formato do LSFG 3.1 (`Unable to find base shader 'mipmaps' in DLL` no benchmark). Próximo: usar um ramo beta mais antigo do Lossless Scaling na Steam.
+- Resolvido: o Lossless Scaling tem um ramo beta próprio, `lsfg-vk` ("Required files for lsfg-vk"), que instala `lsfg-vk.dll`. Benchmark em 1080p na GTX 1650, modo desempenho: 2x = 2,1 ms/quadro, 3x = 3,4 ms/quadro.
+- lsfg-vk 2.0: liga sozinho quando o executável do jogo bate com um perfil (sem opção de inicialização na Steam). Configuração em `~/.config/lsfg-vk/conf.toml` pela interface "Configure lsfg-vk". Como o Lossless Scaling está em `/mnt/jogos-ssd/SteamLibrary`, o caminho do `lsfg-vk.dll` precisa ser informado na interface.

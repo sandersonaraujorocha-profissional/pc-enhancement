@@ -6,7 +6,7 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 |---|---|---|---|
 | Google Remote Desktop | Externo: **RustDesk**. Só LAN: **Sunshine/Moonlight** e **GNOME Remote Desktop** | RustDesk no Wayland: validar o acesso sem aceitar na tela local | |
 | Sunshine | Nativo, transmitindo em 1080p | NVENC da GTX 1650 sem AV1. Captura KMS via `setcap cap_sys_admin+p` | |
-| Lossless Scaling | `lsfg-vk` (exige o LS da Steam) + FSR do gamescope | Projeto da comunidade | |
+| Lossless Scaling | `lsfg-vk` 2.0 (AUR, + `lib32-lsfg-vk` para jogos 32 bits) + FSR do gamescope para a escala | Na Steam, o LS precisa estar no ramo beta **`lsfg-vk`**. Indicar o caminho do `lsfg-vk.dll` na interface. Perfil por executável do jogo | essencial |
 | MSI Afterburner | MangoHud + GOverlay (atalho Shift+F12) | Só monitoramento | |
 | Gerenciador de Tarefas / monitor no canto da tela | **Vitals** (extensão GNOME na barra superior: CPU, RAM, temperaturas, rede, armazenamento) + **Mission Center** (janela com gráficos, GPU NVIDIA e processos). Ambos no repositório oficial | Só monitoramento | essencial |
 | Docker | Docker Engine + Compose, dados no subvolume `@docker` | — | |
