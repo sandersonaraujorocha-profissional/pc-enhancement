@@ -73,3 +73,5 @@
 - Doc 05: monitor de recursos no canto da tela adicionado como essencial (Vitals + Mission Center, repositório oficial).
 - AUR ligado no pamac (`EnableAUR` e `CheckAURUpdates`; backup em `/etc/pamac.conf.bak-20261203`). Chrome e VS Code passam a ser atualizados pela loja.
 - Doc 05: Free Download Manager (versão Linux oficial, pelo AUR) adicionado como essencial, por escolha do dono em vez do Persepolis.
+- Softwares 1/13: lsfg-vk 2.0.0 + lib32-lsfg-vk instalados pelo AUR (versão compilada do código oficial, mantenedor Mark Wagie; escolhida porque o Alice: Madness Returns é 32 bits). Interface no menu: "Configure lsfg-vk". `lsfg-vk-cli healthcheck` ok.
+- Problema: o Lossless Scaling da Steam está na versão 3.2.2, e o lsfg-vk 2.0 só reconhece o formato do LSFG 3.1 (`Unable to find base shader 'mipmaps' in DLL` no benchmark). Próximo: usar um ramo beta mais antigo do Lossless Scaling na Steam.
