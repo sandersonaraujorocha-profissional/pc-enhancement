@@ -15,6 +15,7 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 | Blender | Nativo, com CUDA/OptiX | Precisa do driver NVIDIA proprietário | |
 | VSCode | `visual-studio-code-bin` (AUR, build da Microsoft) | O `code` do repo oficial não tem o marketplace da Microsoft | |
 | qBittorrent | Nativo | — | |
+| 7-Zip | `7zip` 26.06 (oficial, já instalado): comando `7z`, usado pelo Arquivos para Extrair/Comprimir. Janela no estilo 7-Zip: **PeaZip** (repositório oficial) | Não há interface gráfica oficial do 7-Zip no Linux | essencial |
 | Free Download Manager | Nativo (AUR `freedownloadmanager`, pacote do site oficial) + extensão do Chrome | Em 2020–2022 o site entregou a alguns usuários de Linux um `.deb` com backdoor (corrigido pelo fabricante em 2023). Conferir o PKGBUILD a cada atualização | essencial |
 | Chrome | `google-chrome` (AUR) | — | |
 | Controle Xbox (cabo) | Kernel (`xpad`) | — | |
