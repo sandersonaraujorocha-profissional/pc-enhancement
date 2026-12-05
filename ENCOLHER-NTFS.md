@@ -75,3 +75,8 @@ sudo vgextend vg-<ssd|hdd> /dev/sdXM
 sudo lvextend -r -l +100%FREE /dev/vg-<ssd|hdd>/jogos
 ```
 Remontar D:/E: (`sudo mount -a`), conferir `df -h`, rodar o inventário e registrar no diário.
+
+### D: concluído (2026-12-05)
+- `sdc4` (setores 1.424.494.592–1.739.067.391, 150 GiB) adicionada ao `vg-ssd`; `vg-ssd/jogos` com 215 GiB e ext4 redimensionado montado.
+- Com o disco em uso, o `sfdisk --append --no-reread` já registra a nova partição no kernel; o `partx --add` depois dá erro e pode ser ignorado se `/sys/class/block/sdX4` existir com início/tamanho certos.
+- Próximo: E: (HDD), seguindo do passo 1.
