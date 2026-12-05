@@ -46,6 +46,12 @@ Deve terminar com **"The read-only test run ended successfully."**
 - Mínimo possível: 672.802 MB. Alvo: 729.324.453.888 bytes (679,24 GiB) → viável.
 - Realocação necessária: 119.089 MB. `--no-action`: "The read-only test run ended successfully."
 
+### Resultado da simulação do E: (2026-12-05)
+- `/dev/sda2` (WDC, serial `WD-WXM2AA0DJSKK`), 1.893.007 MB, em uso 1.651.908 MB (87,3%).
+- Mínimo possível: 1.651.908 MB. Alvo: 3.382.706.176 setores = 1.731.945.562.112 bytes (1613,00 GiB) → viável.
+- Realocação necessária: 127.994 MB (no HDD SMR; pode levar horas). `--no-action`: "The read-only test run ended successfully."
+- Depois do encolhimento, o E: fica com ~80 GB livres.
+
 ## 3. Encolher com o GParted
 1. Abrir o **GParted** e escolher o disco certo (canto superior direito).
 2. Botão direito na partição NTFS → **Redimensionar/Mover**.
