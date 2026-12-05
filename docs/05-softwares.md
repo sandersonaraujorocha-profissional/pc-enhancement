@@ -20,7 +20,8 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 | Chrome | `google-chrome` (AUR) | — | |
 | Controle Xbox (cabo) | Kernel (`xpad`) | — | |
 | DS4 / DualSense (Bluetooth) / genéricos | Kernel (`hid-playstation`/`hid-sony`) + InputPlumber (emula XInput). Pareamento: parear de novo em cada sistema. | Genéricos variam | |
-| Jogos Windows | Proton (Steam), Heroic (Epic/GOG), Lutris, Bottles | Anti-cheat | |
+| Jogos Windows (Steam) | Proton | Anti-cheat | essencial |
+| Jogos Windows locais (não Steam) | **Heroic** 2.22.4 (repositório oficial, instalado em 2026-12-05, + `umu-launcher` para o Proton), só com jogos adicionados à mão (sideload), sem login em loja. Jogos em `/mnt/jogos-ssd/Heroic/Jogos` ou `/mnt/jogos-hdd/Heroic/Jogos`, um prefixo por jogo em `/mnt/jogos-ssd/Heroic/Prefixos`, atalho automático no menu de aplicativos, nunca na Steam. Script antes de cada jogo (`scripts/linux/heroic/antes-do-jogo.sh`, padrão global herdado por todo jogo novo): remove a unidade Z: e mapeia D:/E: para as pastas de jogos | Remover o Z: protege contra malware genérico de Windows e contra acidentes, mas não é sandbox. Jogo fora das pastas mantém o Z: (aviso no log). Sem interesse em Epic/GOG/EA | essencial |
 | Controle como mouse/teclado no desktop (sem a Steam aberta) | **AntiMicroX** 3.6.2 (repositório oficial, instalado em 2026-12-05): conjuntos (sets) alternados pelo botão central; perfil automático por aplicativo | Não esconde o controle dos jogos: usar o conjunto vazio ao jogar e não combinar com o Steam Input | essencial |
 | Modo jogo/desktop pelo controle | gamescope-session + Steam Input | Montagem manual | |
 | Overlay de ações | Ver [futuro-overlay](futuro-overlay.md) | — | |

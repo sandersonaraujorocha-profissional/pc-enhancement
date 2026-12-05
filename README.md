@@ -30,6 +30,7 @@ Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gra
 ## Scripts
 - `scripts/windows/inventario-discos.ps1`: gera `docs/inventario-discos.md` no Windows.
 - `scripts/linux/inventario-discos.sh`: gera o mesmo inventário no Linux.
+- `scripts/linux/heroic/antes-do-jogo.sh`: script do Heroic antes de cada jogo (remove o Z: do prefixo).
 
 ## Skills (`.claude/skills/`)
 - `retrair-windows-expandir-linux`: ciclo completo para um conjunto por vez — Windows E → Jogos HDD, Windows D → Jogos SSD, Windows C → sistema (sempre por último). Estado no `RETRAIR-<X>.md` enquanto estiver em andamento.
