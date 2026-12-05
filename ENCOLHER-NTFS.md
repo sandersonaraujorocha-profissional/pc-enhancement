@@ -54,6 +54,12 @@ Deve terminar com **"The read-only test run ended successfully."**
 5. Esperar terminar. No SSD, minutos; no HDD (SMR), pode levar **horas** se houver muito dado no fim.
 6. Ler o resultado e salvar o log do GParted (botão "Salvar detalhes") se houver aviso.
 
+### D: encolhido (2026-12-05, opção A: script com `ntfsresize` + `sfdisk`, como o GParted faz)
+- 08:45–09:18 (33 min; o A400 caiu de ~147 para ~28 MB/s após esgotar o cache). `ntfsresize` código 0: "Successfully resized NTFS on device '/dev/sdc2'".
+- `sdc2` agora 1.424.461.824 setores (679,24 GiB); volume NTFS 729.324.450.304 bytes ≤ partição 729.324.453.888 bytes. **150,00 GiB livres** entre `sdc2` e `sdc3`.
+- Backup da tabela antes: `~/backup-gpt-sdc-antes-encolher-d-20261205.sfdisk`. Log: `~/encolher-d-20261205.log`.
+- Próximo: passo 4 (validar no Windows). O `ntfsresize` agendou a verificação de disco no próximo boot do Windows.
+
 ## 4. Validar no Windows (antes da próxima partição)
 1. Reiniciar no Windows. Se aparecer verificação de disco, **deixar terminar**.
 2. Abrir o D: (ou E:) e alguns arquivos/jogos.
