@@ -58,6 +58,8 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
+// Aberta como arquivo (file://) ou por outro servidor: consulta o monitor direto.
+const API = location.port === "8765" ? "/status" : "http://127.0.0.1:8765/status";
 const dur = s => {
   if (s == null || !isFinite(s)) return "—";
   s = Math.round(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
@@ -99,9 +101,9 @@ function render(s) {
 
 async function tick() {
   try {
-    const r = await fetch("/status", {cache: "no-store"});
+    const r = await fetch(API, {cache: "no-store"});
     render(await r.json());
-  } catch { estado("monitor desconectado", "off"); }
+  } catch { estado("monitor desconectado: rode o monitor.py e abra http://127.0.0.1:8765", "off"); }
   setTimeout(tick, 1000);
 }
 tick();
