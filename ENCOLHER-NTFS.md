@@ -15,8 +15,9 @@
 - Não mexer em C:, nas EFIs nem nas partições Linux.
 
 ## 1. Preparação no Manjaro
+O `ntfsresize` fica no pacote **`ntfsprogs`** (não vem no `ntfs-3g`). GParted e ntfsprogs instalados em 2026-12-05.
 ```bash
-pacman -Q ntfs-3g gparted || sudo pacman -S --needed ntfs-3g gparted
+pacman -Q ntfsprogs gparted || sudo pacman -S --needed ntfsprogs gparted
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS,MODEL
 ```
 Identificar pelo **modelo/tamanho**: o D: é a partição NTFS de ~829 GiB no **KINGSTON SA400S37960G**; o E: é a NTFS de ~1763 GiB no **WDC WD20EZAZ**.
@@ -39,6 +40,11 @@ Teste completo sem alterar (tamanho em **MB decimais**; use o alvo convertido: G
 sudo ntfsresize --no-action --size <alvo_em_MB>M /dev/sdXN
 ```
 Deve terminar com **"The read-only test run ended successfully."**
+
+### Resultado da simulação do D: (2026-12-05)
+- `/dev/sdc2` (serial `50026B778530A57D`), 890.386 MB, em uso 672.802 MB (75,6%).
+- Mínimo possível: 672.802 MB. Alvo: 729.324.453.888 bytes (679,24 GiB) → viável.
+- Realocação necessária: 119.089 MB. `--no-action`: "The read-only test run ended successfully."
 
 ## 3. Encolher com o GParted
 1. Abrir o **GParted** e escolher o disco certo (canto superior direito).

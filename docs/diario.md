@@ -92,3 +92,4 @@
 tfsresize no Manjaro (o manual documenta a realocação de dados e limita a um tamanho seguro quando não consegue). AOMEI e MiniTool descartados: as páginas oficiais não confirmam que encolhem além de arquivos imóveis. Roteiro temporário: ENCOLHER-NTFS.md.
 - Softwares: AntiMicroX 3.6.2 instalado do repositório oficial (14/14 da lista), para usar o controle como mouse/teclado sem depender da Steam aberta. Controle detectado: "Microsoft X-Box One S pad". Em teste pelo dono.
 - AntiMicroX testado com sucesso pelo dono (controle Xbox One S): modo mouse/teclado e modo joystick alternados pelo botão central.
+- ENCOLHER-NTFS, D: simulação concluída sem alterar nada: mínimo possível 672.802 MB, alvo −150 GiB (729.325 MB) viável, 119 GB a realocar, teste `ntfsresize --no-action` ok, NTFS consistente. Instalados `gparted` e `ntfsprogs` (o `ntfsresize` saiu do `ntfs-3g`; roteiro corrigido). O D: ficou desmontado.
