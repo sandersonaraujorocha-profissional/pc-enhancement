@@ -1,3 +1,6 @@
+# Logs e backups gerados no PC (tabelas de partição, logs de operações): ficam locais
+cache/
+
 # Pacotes de backup gerados (saves, dumps) não vão para o repo
 backup/
 *.zip

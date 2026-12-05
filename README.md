@@ -33,6 +33,9 @@ Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gra
 - `scripts/linux/inventario-discos.sh`: gera o mesmo inventário no Linux.
 - `scripts/linux/encolher-ntfs/`: encolhimento do E: e monitor de progresso no navegador (temporário, junto com o ENCOLHER-NTFS).
 
+## Pasta `cache/`
+Logs e backups gerados no PC (tabelas de partição, logs de operações). Fica fora do git. Os backups `backup-gpt-*` são a forma de recuperar uma tabela de partições: não apagar enquanto houver mudanças de disco em andamento.
+
 ## Modo de trabalho
 Cada passo segue o ciclo **checar → explicar e confirmar → executar → conferir → registrar** (pendências, diário, commit e push).
 Commit e push das alterações no repositório são feitos sem pedir ok (autorizado pelo dono em 2026-12-02). Ações destrutivas continuam exigindo "ok" (regra 5).
