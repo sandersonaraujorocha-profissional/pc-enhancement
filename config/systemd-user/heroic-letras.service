@@ -1,0 +1,11 @@
+[Unit]
+Description=Letras de unidade dos prefixos do Heroic: só C:, D: e E: (pc-enhancement)
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/git/pc-enhancement/scripts/linux/heroic/letras.py --vigiar
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=default.target
