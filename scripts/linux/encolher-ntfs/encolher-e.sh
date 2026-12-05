@@ -8,9 +8,9 @@
 set -u
 DISCO=/dev/sda; PART=/dev/sda2; N=2
 ANTES=3697278976; NOVO=3382706176; ALVO=$((NOVO*512))
-LOG=/home/sanderson/encolher-e-20261205.log
-RAW=/home/sanderson/encolher-e-20261205.progresso   # saída bruta, com o percentual (lida pelo monitor)
-BKP=/home/sanderson/backup-gpt-sda-antes-encolher-e-20261205.sfdisk
+LOG=/home/sanderson/git/pc-enhancement/cache/encolher-e-20261205.log
+RAW=/home/sanderson/git/pc-enhancement/cache/encolher-e-20261205.progresso   # saída bruta, com o percentual (lida pelo monitor)
+BKP=/home/sanderson/git/pc-enhancement/cache/backup-gpt-sda-antes-encolher-e-20261205.sfdisk
 umask 022
 exec > >(tee -a "$RAW" | stdbuf -o0 tr '\r' '\n' | grep --line-buffered -v 'percent completed' >>"$LOG") 2>&1
 

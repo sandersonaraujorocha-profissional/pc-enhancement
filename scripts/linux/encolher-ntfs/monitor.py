@@ -2,7 +2,7 @@
 """Monitor do encolhimento NTFS: lê a saída bruta do script e serve /status (JSON) e a página.
 
 Uso (como usuário comum, não precisa de root):
-    python3 -I monitor.py /home/sanderson/encolher-e-20261205.progresso [porta]
+    python3 -I monitor.py /home/sanderson/git/pc-enhancement/cache/encolher-e-20261205.progresso [porta]
 Depois abrir http://127.0.0.1:8765. Só escuta em 127.0.0.1. Não altera nada no disco.
 """
 import json
@@ -13,7 +13,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-RAW = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/sanderson/encolher-e-20261205.progresso")
+RAW = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/sanderson/git/pc-enhancement/cache/encolher-e-20261205.progresso")
 PORTA = int(sys.argv[2]) if len(sys.argv) > 2 else 8765
 HTML = Path(__file__).with_name("monitor.html")
 

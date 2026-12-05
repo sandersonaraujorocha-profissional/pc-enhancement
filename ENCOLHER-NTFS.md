@@ -68,7 +68,7 @@ Deve terminar com **"The read-only test run ended successfully."**
 - Próximo: passo 5 (dar o espaço ao `vg-ssd`). Depois, o E:.
 
 ### E: com monitor de progresso (preparado em 2026-12-05)
-Arquivos em `scripts/linux/encolher-ntfs/`: `encolher-e.sh` (mesmo método do D:, grava também a saída bruta com o percentual em `~/encolher-e-20261205.progresso`), `monitor.py` + `monitor.html` (página que atualiza a barra a cada 1 s; só lê o arquivo, escuta só em 127.0.0.1).
+Arquivos em `scripts/linux/encolher-ntfs/`: `encolher-e.sh` (mesmo método do D:, grava também a saída bruta com o percentual em `cache/encolher-e-20261205.progresso`), `monitor.py` + `monitor.html` (página que atualiza a barra a cada 1 s; só lê o arquivo, escuta só em 127.0.0.1).
 ```bash
 cd ~/git/pc-enhancement/scripts/linux/encolher-ntfs
 systemd-run --user --unit monitor-encolher-e python3 -I $PWD/monitor.py   # monitor, como usuário
@@ -77,6 +77,13 @@ pkexec systemd-run --unit encolher-e --collect \
   systemd-inhibit --what=sleep:shutdown:idle --who=encolher-e --why="ntfsresize no E:" $PWD/encolher-e.sh
 ```
 Fechar a página ou parar o monitor não interrompe o encolhimento.
+
+### E: encolhido (2026-12-05)
+- 10:36–11:18 (42 min, incluindo 128 GB realocados no HDD). `ntfsresize` código 0: "Successfully resized NTFS on device '/dev/sda2'".
+- `sda2` agora 3.382.706.176 setores (1613,00 GiB; fim no setor 3.382.738.943); volume NTFS 1.731.945.558.528 bytes ≤ partição 1.731.945.562.112 bytes. **150,00 GiB livres** entre `sda2` e `sda3` (setores 3.382.738.944–3.697.311.743). O kernel já usa o tamanho novo (`partx -u`).
+- A conferência final não mostrou as linhas do `ntfsresize --info` (provavelmente recusado pela verificação agendada para o Windows); fica para a validação no Windows.
+- Backup da tabela antes: `cache/backup-gpt-sda-antes-encolher-e-20261205.sfdisk`. Log: `cache/encolher-e-20261205.log`.
+- Próximo: passo 4 (validar no Windows), depois passo 5 (dar o espaço ao `vg-hdd`).
 
 ## 4. Validar no Windows (antes da próxima partição)
 1. Reiniciar no Windows. Se aparecer verificação de disco, **deixar terminar**.
