@@ -30,7 +30,8 @@ Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gra
 ## Scripts
 - `scripts/windows/inventario-discos.ps1`: gera `docs/inventario-discos.md` no Windows.
 - `scripts/linux/inventario-discos.sh`: gera o mesmo inventário no Linux.
-- `scripts/linux/heroic/antes-do-jogo.sh`: script do Heroic antes de cada jogo (remove o Z: do prefixo).
+- `scripts/linux/heroic/antes-do-jogo.sh`: script do Heroic antes de cada jogo (deixa no prefixo só C:, D: e E:).
+- `scripts/linux/heroic/atalhos.py` + `config/systemd-user/heroic-atalhos.{path,service}`: atalhos no menu para os jogos sideload do Heroic (instalar com `systemctl --user link` + `enable --now heroic-atalhos.path`).
 
 ## Skills (`.claude/skills/`)
 - `retrair-windows-expandir-linux`: ciclo completo para um conjunto por vez — Windows E → Jogos HDD, Windows D → Jogos SSD, Windows C → sistema (sempre por último). Estado no `RETRAIR-<X>.md` enquanto estiver em andamento.

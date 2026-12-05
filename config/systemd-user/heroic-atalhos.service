@@ -1,0 +1,6 @@
+[Unit]
+Description=Atalhos no menu para jogos sideload do Heroic (pc-enhancement)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/git/pc-enhancement/scripts/linux/heroic/atalhos.py

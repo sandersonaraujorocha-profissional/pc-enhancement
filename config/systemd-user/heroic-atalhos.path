@@ -1,0 +1,8 @@
+[Unit]
+Description=Vigia a biblioteca sideload do Heroic (pc-enhancement)
+
+[Path]
+PathChanged=%h/.config/heroic/sideload_apps/library.json
+
+[Install]
+WantedBy=default.target
