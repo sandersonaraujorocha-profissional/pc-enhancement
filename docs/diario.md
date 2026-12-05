@@ -90,3 +90,4 @@
 - Decisão do dono: mover a $Mft só no D: e no E:, **sem backup e com o risco aceito**. O C: fica como está.
 - Ferramenta: GParted/
 tfsresize no Manjaro (o manual documenta a realocação de dados e limita a um tamanho seguro quando não consegue). AOMEI e MiniTool descartados: as páginas oficiais não confirmam que encolhem além de arquivos imóveis. Roteiro temporário: ENCOLHER-NTFS.md.
+- Softwares: AntiMicroX 3.6.2 instalado do repositório oficial (14/14 da lista), para usar o controle como mouse/teclado sem depender da Steam aberta. Controle detectado: "Microsoft X-Box One S pad". Em teste pelo dono.

@@ -21,6 +21,7 @@ Coluna **Prioridade**: marcar `essencial` ou `desejável` (pendência 17).
 | Controle Xbox (cabo) | Kernel (`xpad`) | — | |
 | DS4 / DualSense (Bluetooth) / genéricos | Kernel (`hid-playstation`/`hid-sony`) + InputPlumber (emula XInput). Pareamento: parear de novo em cada sistema. | Genéricos variam | |
 | Jogos Windows | Proton (Steam), Heroic (Epic/GOG), Lutris, Bottles | Anti-cheat | |
+| Controle como mouse/teclado no desktop (sem a Steam aberta) | **AntiMicroX** 3.6.2 (repositório oficial, instalado em 2026-12-05): conjuntos (sets) alternados pelo botão central; perfil automático por aplicativo | Não esconde o controle dos jogos: usar o conjunto vazio ao jogar e não combinar com o Steam Input | essencial |
 | Modo jogo/desktop pelo controle | gamescope-session + Steam Input | Montagem manual | |
 | Overlay de ações | Ver [futuro-overlay](futuro-overlay.md) | — | |
 | Parsec | Descartado | Sem host Linux | — |
