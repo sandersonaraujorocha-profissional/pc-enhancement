@@ -105,3 +105,8 @@ Remontar D:/E: (`sudo mount -a`), conferir `df -h`, rodar o inventário e regist
 - `sdc4` (setores 1.424.494.592–1.739.067.391, 150 GiB) adicionada ao `vg-ssd`; `vg-ssd/jogos` com 215 GiB e ext4 redimensionado montado.
 - Com o disco em uso, o `sfdisk --append --no-reread` já registra a nova partição no kernel; o `partx --add` depois dá erro e pode ser ignorado se `/sys/class/block/sdX4` existir com início/tamanho certos.
 - Próximo: E: (HDD), seguindo do passo 1.
+
+### E: concluído (2026-12-05)
+- `sda4` (setores 3.382.738.944–3.697.311.743, 150 GiB, nome `vg-hdd-2`) adicionada ao `vg-hdd`; `vg-hdd/jogos` com 250 GiB e ext4 redimensionado montado (`/mnt/jogos-hdd`: 246G, 155G livres).
+- Backup da GPT antes: `cache/backup-gpt-sda-antes-expandir-jogos-hdd-20261205.sfdisk`. Log: `cache/expandir-jogos-hdd-20261205.log`.
+- **Os dois encolhimentos estão concluídos**; este roteiro pode ser removido.

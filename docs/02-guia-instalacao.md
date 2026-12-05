@@ -67,6 +67,7 @@ No live, abra **"Install Manjaro Linux"** na tela de boas-vindas.
     Montar em `/mnt/jogos-hdd` (fstab por UUID).
     Repetir para o `vg-ssd` nos 65 GB do SSD 960, montado em `/mnt/jogos-ssd`.
     - Feito em 2026-12-02 (via `pkexec`): partição 3 "Linux LVM" acrescentada no espaço livre do fim de cada disco (MSR e NTFS intactos), identificando os discos pelo número de série. `vg-hdd/jogos` 100 GiB e `vg-ssd/jogos` 65 GiB, ext4 `-m 1`, rótulos `jogos-hdd` e `jogos-ssd`.
+    - Expandidos em 2026-12-05 com 150 GiB tirados de D: e E: (ver diário): `vg-ssd/jogos` 215 GiB (`sdc3` + `sdc4`) e `vg-hdd/jogos` 250 GiB (`sda3` + `sda4`).
     - fstab: `defaults,noatime,nofail,x-gvfs-show` (aparecem como **Jogos HDD** e **Jogos SSD** no Arquivos). Pastas com o usuário como dono.
     - Backups das tabelas de partição (antes da mudança): `cache/backup-gpt-sda-…-20261202.sfdisk` e `cache/backup-gpt-sdc-…-20261202.sfdisk`. Backup do fstab: `/etc/fstab.bak-20261202`.
 26. [X] Montar D: e E: via `ntfs3` (fstab por UUID), **somente leitura** (`ro`), visíveis no Arquivos. C: também `ro`, sob demanda (`noauto`). Decisão de 2026-12-02: o Linux nunca escreve no NTFS; os jogos são copiados para os volumes Linux conforme forem validados.
