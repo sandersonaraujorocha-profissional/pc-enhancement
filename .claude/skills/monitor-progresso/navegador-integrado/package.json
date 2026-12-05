@@ -1,0 +1,10 @@
+{
+  "name": "navegador-integrado",
+  "displayName": "Navegador integrado (monitor-progresso)",
+  "description": "Abre http://127.0.0.1 no Simple Browser via vscode://sanderson.navegador-integrado/abrir?<url>",
+  "version": "0.0.1",
+  "publisher": "sanderson",
+  "engines": { "vscode": "^1.80.0" },
+  "activationEvents": ["onUri"],
+  "main": "./extension.js"
+}

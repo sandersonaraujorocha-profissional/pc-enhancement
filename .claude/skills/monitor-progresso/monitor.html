@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Monitor</title>
+<style>
+body{font:14px system-ui,sans-serif;margin:16px;background:#1e1e1e;color:#ddd}
+h1{font-size:16px;margin:0 0 10px}
+.bar{height:22px;background:#333;border-radius:4px;overflow:hidden;position:relative}
+.fill{height:100%;background:#3c8dde;width:0;transition:width .3s}
+.ind .fill{width:30%;position:absolute;animation:a 1.4s linear infinite}
+@keyframes a{from{left:-30%}to{left:100%}}
+.ok .fill{background:#3a9d5d}.err .fill{background:#d24b4b}
+.info{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;color:#aaa}
+pre{background:#111;padding:8px;border-radius:4px;white-space:pre-wrap;word-break:break-all;margin:0}
+#est{font-weight:600}.ok #est{color:#5fc77f}.err #est{color:#ef6b6b}
+</style></head><body>
+<h1 id="nome">…</h1>
+<div id="caixa"><div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="info"><span id="est">aguardando</span><span id="pct"></span><span id="dec"></span><span id="eta"></span><span id="mudo"></span>
+<label>Atualizar a cada <select id="ms"></select></label></div></div>
+<pre id="lin"></pre>
+<script>
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),opc=[300,500,1000,2000,3000,5000];
+const lim=v=>Math.min(5000,Math.max(300,+v||1000));
+let ms=lim(q.get('ms')||localStorage.ms||1000),t,ok=0;
+opc.forEach(v=>$('ms').add(new Option(v<1000?v+' ms':v/1000+' s',v)));
+if(!opc.includes(ms))$('ms').add(new Option(ms+' ms',ms));
+$('ms').value=ms;
+$('ms').onchange=e=>{ms=lim(e.target.value);localStorage.ms=ms;q.set('ms',ms);history.replaceState(0,'','?'+q);clearTimeout(t);tick()};
+const hms=s=>{s=Math.round(s);return(s>=3600?Math.floor(s/3600)+'h ':'')+(s>=60?Math.floor(s%3600/60)+'min ':'')+s%60+'s'};
+async function tick(){
+  let s;
+  try{s=await(await fetch('/status',{cache:'no-store'})).json();ok=1}
+  catch(e){$('est').textContent=ok?'monitor encerrado':'sem conexão';return}
+  document.title=(s.pct!=null?Math.floor(s.pct)+'% ':'')+s.nome;
+  $('nome').textContent=s.nome;
+  const c=$('caixa');c.className=s.fim?(s.rc?'err':'ok'):'';
+  $('bar').className='bar'+(s.pct==null&&!s.fim?' ind':'');
+  $('fill').style.width=s.fim&&!s.rc?'100%':(s.pct??0)+'%';
+  $('est').textContent=!s.existe?'log ainda não existe':s.fim?(s.rc?'erro (código '+s.rc+')':'concluído'):'rodando';
+  $('pct').textContent=s.pct!=null?s.pct.toFixed(1)+'%':'';
+  $('dec').textContent=s.decorrido_s!=null?'decorrido '+hms(s.decorrido_s):'';
+  $('eta').textContent=s.eta_s!=null?'faltam ~'+hms(s.eta_s):'';
+  $('mudo').textContent=!s.fim&&s.sem_saida_s>30?'sem saída há '+hms(s.sem_saida_s):'';
+  $('lin').textContent=s.linhas.join('\n');
+  if(!s.fim)t=setTimeout(tick,ms);
+}
+tick();
+</script></body></html>

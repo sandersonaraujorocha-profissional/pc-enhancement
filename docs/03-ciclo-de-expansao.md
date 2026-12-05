@@ -1,23 +1,16 @@
 # 03 – Ciclo de expansão
 
-Repetir quantas vezes quiser.
+Repetir quantas vezes quiser, **um conjunto por vez**, com a skill [`retrair-windows-expandir-linux`](../.claude/skills/retrair-windows-expandir-linux/SKILL.md):
+
+| Conjunto | Retrai | Expande |
+|---|---|---|
+| E | Windows E | Jogos HDD (`vg-hdd/jogos`) |
+| D | Windows D | Jogos SSD (`vg-ssd/jogos`) |
+| C | Windows C | sanderson-gaming-pc (btrfs `/`) — sempre por último, pode quebrar o Windows |
 
 1. [ ] No Linux: garantir que o que sai do Windows já funciona no Linux. Jogos da Steam: baixar de novo pela biblioteca Linux. Outros arquivos: copiar do NTFS (montado só leitura). Só então, no Windows, desinstalar ou apagar a cópia do NTFS.
-2. [ ] No Windows: Gerenciamento de Disco → Diminuir volume. Deixar o espaço não alocado.
-3. [ ] No Linux: criar uma partição no espaço não alocado (`gdisk` ou GNOME Discos), sem formatar.
-4. [ ] Adicionar ao pool do disco:
-   - **SSD 480 GB (sistema, Btrfs):**
-     ```
-     sudo btrfs device add /dev/sdXN /
-     sudo btrfs filesystem usage /
-     ```
-   - **D: ou E: (jogos, LVM + ext4):**
-     ```
-     sudo pvcreate /dev/sdXN
-     sudo vgextend vg-<disco> /dev/sdXN
-     sudo lvextend -r -l +100%FREE /dev/vg-<disco>/jogos
-     df -h
-     ```
-     Na primeira vez em D:, criar o `vg-ssd` como no [guia, passo 25](02-guia-instalacao.md).
+2. [ ] No Linux: simular e retrair a NTFS com `ntfsresize` (o Windows não retrai além da `$Mft`). Só com "ok" explícito.
+3. [ ] No Windows: validar (`Repair-Volume -Scan`, `chkdsk X: /f /x`), conforme o `RETRAIR-<X>.md`.
+4. [ ] No Linux: nova partição na lacuna → LVM (`pvcreate`, `vgextend`, `lvextend -r`) ou btrfs (`btrfs device add /`).
 5. [ ] Conferir que o Windows continua iniciando.
 6. [ ] Rodar o inventário (`scripts/linux/inventario-discos.sh`), registrar no [diário](diario.md), commit e push.
