@@ -58,12 +58,14 @@ Deve terminar com **"The read-only test run ended successfully."**
 - 08:45–09:18 (33 min; o A400 caiu de ~147 para ~28 MB/s após esgotar o cache). `ntfsresize` código 0: "Successfully resized NTFS on device '/dev/sdc2'".
 - `sdc2` agora 1.424.461.824 setores (679,24 GiB); volume NTFS 729.324.450.304 bytes ≤ partição 729.324.453.888 bytes. **150,00 GiB livres** entre `sdc2` e `sdc3`.
 - Backup da tabela antes: `~/backup-gpt-sdc-antes-encolher-d-20261205.sfdisk`. Log: `~/encolher-d-20261205.log`.
-- Próximo: passo 4 (validar no Windows). O `ntfsresize` agendou a verificação de disco no próximo boot do Windows.
+- **Validado no Windows (2026-12-05):** `chkdsk D: /f /x` sem problemas, marca de sujo desligada, `Repair-Volume -Scan` = NoErrorsFound, 150,00 GB não alocados.
+- Próximo: passo 5 (dar o espaço ao `vg-ssd`). Depois, o E:.
 
 ## 4. Validar no Windows (antes da próxima partição)
 1. Reiniciar no Windows. Se aparecer verificação de disco, **deixar terminar**.
 2. Abrir o D: (ou E:) e alguns arquivos/jogos.
 3. Sessão do Windows: conferir o espaço não alocado e rodar `Repair-Volume -Scan`.
+4. Se o exame pedir correção offline (`NeedOfflineScanAndFix`), rodar `chkdsk <letra>: /f /x` (não é o disco do sistema; não precisa reiniciar).
 
 ## 5. Dar o espaço ao Linux (de volta no Manjaro)
 Criar uma partição **Linux LVM** no espaço livre recém-criado (fica **antes** da partição LVM existente) e:
