@@ -83,7 +83,8 @@ Fechar a página ou parar o monitor não interrompe o encolhimento.
 - `sda2` agora 3.382.706.176 setores (1613,00 GiB; fim no setor 3.382.738.943); volume NTFS 1.731.945.558.528 bytes ≤ partição 1.731.945.562.112 bytes. **150,00 GiB livres** entre `sda2` e `sda3` (setores 3.382.738.944–3.697.311.743). O kernel já usa o tamanho novo (`partx -u`).
 - A conferência final não mostrou as linhas do `ntfsresize --info` (provavelmente recusado pela verificação agendada para o Windows); fica para a validação no Windows.
 - Backup da tabela antes: `cache/backup-gpt-sda-antes-encolher-e-20261205.sfdisk`. Log: `cache/encolher-e-20261205.log`.
-- Próximo: passo 4 (validar no Windows), depois passo 5 (dar o espaço ao `vg-hdd`).
+- **Validado no Windows (2026-12-05):** `chkdsk E: /f /x` sem problemas (59,6 s), marca de sujo desligada, `Repair-Volume -Scan` = NoErrorsFound, Healthy, 150,00 GiB não alocados no disco 0.
+- Próximo: passo 5 (dar o espaço ao `vg-hdd`).
 
 ## 4. Validar no Windows (antes da próxima partição)
 1. Reiniciar no Windows. Se aparecer verificação de disco, **deixar terminar**.
