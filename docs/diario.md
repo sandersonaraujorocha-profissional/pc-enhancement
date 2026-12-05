@@ -84,3 +84,9 @@
 - RPCS3 v0.0.44-20685 (AppImage oficial do `RPCS3/rpcs3-binaries-linux`, SHA-256 conferido com o publicado no GitHub) em `/mnt/jogos-ssd/Emu/RPCS3/rpcs3.AppImage`. Portátil pela pasta `rpcs3.AppImage.config` ao lado (XDG_CONFIG_HOME do runtime `uruntime`); nome fixo para valer nas atualizações, versão em `VERSAO.txt`. Cache de shaders segue em `~/.cache/rpcs3`. No Windows, o RPCS3 está em `D:\Games\Emu\RPCS3`.
 - RPCS3 confirmado portátil (`--version` gravou em `rpcs3.AppImage.config/rpcs3`, nada em `~/.config` ou `~/.cache`). Efeito colateral: o lsfg-vk (camada Vulkan implícita) passa a ler `rpcs3.AppImage.config/lsfg-vk/conf.toml` dentro do RPCS3; trocado por link simbólico para `~/.config/lsfg-vk/conf.toml`. Aviso `RLIMIT_MEMLOCK` (2 GiB) pendente de ajuste opcional.
 - Dolphin 2609 instalado do repositório oficial (`dolphin-emu`). Dados portáteis em `/mnt/jogos-ssd/Emu/Dolphin/User` via opção `-u`: atalho do menu sobrescrito em `~/.local/share/applications/dolphin-emu.desktop` (o script `dolphin.sh` foi removido pelo dono: o atalho basta). Falta confirmar na primeira abertura. No Windows (`D:\Games\Emu\Dolphin-x64`) não há `portable.txt`: os dados de lá ficam em `Documentos\Dolphin Emulator` do usuário.
+
+## 2026-12-05
+- Pedido do dono: encolher C: em 100 GB, D: em 150 GB e E: em 150 GB. Medição no Windows: o limite é a $Mft nos três (C: 0 GB, D: 3,6 GB, E: 45,6 GB), apesar do espaço livre (C: 148,6, D: 202,6, E: 224,5 GB).
+- Decisão do dono: mover a $Mft só no D: e no E:, **sem backup e com o risco aceito**. O C: fica como está.
+- Ferramenta: GParted/
+tfsresize no Manjaro (o manual documenta a realocação de dados e limita a um tamanho seguro quando não consegue). AOMEI e MiniTool descartados: as páginas oficiais não confirmam que encolhem além de arquivos imóveis. Roteiro temporário: ENCOLHER-NTFS.md.

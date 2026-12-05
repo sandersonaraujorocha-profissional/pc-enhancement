@@ -1,0 +1,63 @@
+# Encolher D: e E: além da `$Mft` (pelo Manjaro)
+
+> Arquivo temporário. Será removido quando os dois encolhimentos estiverem concluídos.
+
+## Contexto (05/12, sessão do Windows)
+- Pedido do dono: **D: −150 GiB** e **E: −150 GiB**. O C: fica como está.
+- O Windows não consegue: a `$Mft` trava o encolhimento (máximo de hoje: D: 3,6 GB, E: 45,6 GB). Espaço livre não é o problema (D: 202 GB livres, E: 224 GB).
+- O dono **autorizou o risco ao NTFS do D: e do E:, sem backup**.
+- Ferramenta: **GParted** (`ntfsresize` por baixo). O manual diz que ele realoca qualquer dado, exceto o primeiro pedaço da `$Mft`; nesse caso ele limita o encolhimento a um tamanho seguro em vez de arriscar.
+
+## Regras
+- Uma partição por vez. Primeiro o **D:** (SSD, mais rápido); o **E:** só depois do D: validado no Windows.
+- **Nunca interromper** uma operação em andamento: sem desligar, sem suspender.
+- Simular antes. Se a simulação não permitir os 150 GiB, **parar e reportar** (não aceitar um valor menor sem o dono decidir).
+- Não mexer em C:, nas EFIs nem nas partições Linux.
+
+## 1. Preparação no Manjaro
+```bash
+pacman -Q ntfs-3g gparted || sudo pacman -S --needed ntfs-3g gparted
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS,MODEL
+```
+Identificar pelo **modelo/tamanho**: o D: é a partição NTFS de ~829 GiB no **KINGSTON SA400S37960G**; o E: é a NTFS de ~1763 GiB no **WDC WD20EZAZ**.
+
+```bash
+sudo umount /mnt/win-d /mnt/win-e
+```
+
+## 2. Simulação (nada é alterado)
+Para cada partição (`/dev/sdXN` = NTFS do D: ou do E:):
+```bash
+sudo ntfsresize --info /dev/sdXN
+```
+- A linha **"You might resize at … bytes or … MB"** é o menor tamanho possível.
+- Alvo do D: ≈ **679 GiB** (829,24 − 150). Alvo do E: ≈ **1613 GiB** (1763,00 − 150).
+- Se o menor tamanho possível for **maior** que o alvo, parar e reportar.
+
+Teste completo sem alterar (tamanho em **MB decimais**; use o alvo convertido: GiB × 1073,74):
+```bash
+sudo ntfsresize --no-action --size <alvo_em_MB>M /dev/sdXN
+```
+Deve terminar com **"The read-only test run ended successfully."**
+
+## 3. Encolher com o GParted
+1. Abrir o **GParted** e escolher o disco certo (canto superior direito).
+2. Botão direito na partição NTFS → **Redimensionar/Mover**.
+3. **Espaço livre a seguir (MiB): 153600** (= 150 GiB). Os outros campos se ajustam sozinhos. Conferir que **"Espaço livre a preceder" = 0**.
+4. **Redimensionar/Mover** → ícone ✔ **Aplicar** → confirmar.
+5. Esperar terminar. No SSD, minutos; no HDD (SMR), pode levar **horas** se houver muito dado no fim.
+6. Ler o resultado e salvar o log do GParted (botão "Salvar detalhes") se houver aviso.
+
+## 4. Validar no Windows (antes da próxima partição)
+1. Reiniciar no Windows. Se aparecer verificação de disco, **deixar terminar**.
+2. Abrir o D: (ou E:) e alguns arquivos/jogos.
+3. Sessão do Windows: conferir o espaço não alocado e rodar `Repair-Volume -Scan`.
+
+## 5. Dar o espaço ao Linux (de volta no Manjaro)
+Criar uma partição **Linux LVM** no espaço livre recém-criado (fica **antes** da partição LVM existente) e:
+```bash
+sudo pvcreate /dev/sdXM
+sudo vgextend vg-<ssd|hdd> /dev/sdXM
+sudo lvextend -r -l +100%FREE /dev/vg-<ssd|hdd>/jogos
+```
+Remontar D:/E: (`sudo mount -a`), conferir `df -h`, rodar o inventário e registrar no diário.

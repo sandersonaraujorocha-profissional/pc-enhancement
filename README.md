@@ -5,6 +5,7 @@ Dual boot **Windows + Manjaro GNOME** numa máquina de jogos, com migração gra
 ## Estado atual
 - **Fase:** 1, pós-instalação. Dual boot funcionando: o GRUB lista Manjaro e Windows e os dois iniciam (confirmado em 2026-12-01).
 - **Agora:** pós-instalação do [guia, passo 22 em diante](docs/02-guia-instalacao.md#pós-instalação).
+- **Em andamento:** encolher D: e E: em 150 GiB cada pelo Manjaro ([ENCOLHER-NTFS.md](ENCOLHER-NTFS.md)).
 - **O que falta:** [docs/pendencias.md](docs/pendencias.md)
 - **Histórico:** [docs/diario.md](docs/diario.md)
 
