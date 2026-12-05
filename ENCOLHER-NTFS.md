@@ -67,6 +67,17 @@ Deve terminar com **"The read-only test run ended successfully."**
 - **Validado no Windows (2026-12-05):** `chkdsk D: /f /x` sem problemas, marca de sujo desligada, `Repair-Volume -Scan` = NoErrorsFound, 150,00 GB não alocados.
 - Próximo: passo 5 (dar o espaço ao `vg-ssd`). Depois, o E:.
 
+### E: com monitor de progresso (preparado em 2026-12-05)
+Arquivos em `scripts/linux/encolher-ntfs/`: `encolher-e.sh` (mesmo método do D:, grava também a saída bruta com o percentual em `~/encolher-e-20261205.progresso`), `monitor.py` + `monitor.html` (página que atualiza a barra a cada 1 s; só lê o arquivo, escuta só em 127.0.0.1).
+```bash
+cd ~/git/pc-enhancement/scripts/linux/encolher-ntfs
+systemd-run --user --unit monitor-encolher-e python3 -I $PWD/monitor.py   # monitor, como usuário
+xdg-open http://127.0.0.1:8765
+pkexec systemd-run --unit encolher-e --collect \
+  systemd-inhibit --what=sleep:shutdown:idle --who=encolher-e --why="ntfsresize no E:" $PWD/encolher-e.sh
+```
+Fechar a página ou parar o monitor não interrompe o encolhimento.
+
 ## 4. Validar no Windows (antes da próxima partição)
 1. Reiniciar no Windows. Se aparecer verificação de disco, **deixar terminar**.
 2. Abrir o D: (ou E:) e alguns arquivos/jogos.
