@@ -43,8 +43,8 @@
   <div class="card aviso" id="aviso">Não desligue, reinicie nem suspenda o PC até aparecer "Concluído". A suspensão está bloqueada pelo script; fechar esta página não interrompe nada.</div>
 
   <div class="card">
-    <div class="fase"><b id="fase">—</b><span class="pct" id="pct">—</span></div>
-    <div class="barra ind" id="barra"><div></div></div>
+    <div class="fase"><b id="fase">Conectando ao monitor…</b><span class="pct" id="pct"></span></div>
+    <div class="barra" id="barra"><div></div></div>
     <div class="nums">
       <div><span>Velocidade</span><b id="taxa">—</b></div>
       <div><span>Tempo restante da fase (estimativa)</span><b id="eta">—</b></div>
@@ -71,14 +71,22 @@ function estado(txt, cls) { const e = $("estado"); e.textContent = txt; e.classN
 
 function render(s) {
   const barra = $("barra");
-  if (!s.existe) { estado("aguardando o script", "off"); $("fase").textContent = "O script ainda não começou"; return; }
+  if (!s.existe) {
+    estado("aguardando o script", "off");
+    $("fase").textContent = "O encolhimento ainda não começou";
+    $("pct").textContent = "";
+    barra.className = "barra"; barra.firstElementChild.style.width = "0%";
+    $("etapas").innerHTML = s.etapas.map(n => `<li><span class="m">·</span>${n}</li>`).join("");
+    $("log").textContent = "(sem saída ainda)";
+    return;
+  }
   $("inicio").textContent = s.inicio ? "início " + s.inicio : "iniciado";
   if (s.inicio) $("decorrido").textContent = dur((Date.now() - new Date(s.inicio.replace(" ", "T"))) / 1000);
 
   const fase = s.fim ? "Concluído" : (s.fase || s.etapas[Math.max(s.etapa,0)] || "—");
   $("fase").textContent = fase;
   const temPct = s.pct != null && !s.fim;
-  $("pct").textContent = s.fim ? "100%" : temPct ? br(s.pct) + "%" : "—";
+  $("pct").textContent = s.fim ? "100%" : temPct ? br(s.pct) + "%" : "";
   barra.classList.toggle("ind", !temPct && !s.fim && !s.erro);
   barra.classList.toggle("ok", s.fim); barra.classList.toggle("err", !!s.erro);
   barra.firstElementChild.style.width = (s.fim ? 100 : temPct ? s.pct : 0) + "%";
